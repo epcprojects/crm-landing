@@ -119,6 +119,12 @@ export function Option2Footer({ onLanding = false }: { onLanding?: boolean }) {
             >
               Automation terms
             </Link>
+            <Link
+              href="/user-data-deletion-request"
+              className="hover:text-[#5b5b63]"
+            >
+              User data deletion
+            </Link>
             <a href={siteConfig.signInHref} className="hover:text-[#5b5b63]">
               Sign in
             </a>
