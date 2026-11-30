@@ -111,13 +111,13 @@ export function Option2Footer({ onLanding = false }: { onLanding?: boolean }) {
               Contact
             </OpenContact>
             <Link href="/privacy-policy" className="hover:text-[#5b5b63]">
-              Privacy
+              Privacy &amp; Policy
             </Link>
             <Link
               href="/policy-for-automation"
               className="hover:text-[#5b5b63]"
             >
-              Automation terms
+              Terms of service
             </Link>
             <Link
               href="/user-data-deletion-request"
