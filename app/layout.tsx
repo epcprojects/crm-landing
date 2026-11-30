@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { siteUrl } from "./site-config";
 import "./globals.css";
@@ -119,7 +120,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${plusJakartaSans.variable} ${labelMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full" suppressHydrationWarning>{children}</body>
+      <body className="min-h-full" suppressHydrationWarning>
+        {children}
+        {/* Google Tag Manager (GTM-MQ2WRJMD): sets up the data layer, then loads the container */}
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());`}
+        </Script>
+        <Script id="gtm" src="https://www.googletagmanager.com/gtm.js?id=GTM-MQ2WRJMD" strategy="afterInteractive" />
+      </body>
     </html>
   );
 }
