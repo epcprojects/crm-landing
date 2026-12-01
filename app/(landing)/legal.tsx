@@ -10,8 +10,8 @@ import BackToTop from "../components/back-to-top";
 /** The clay icon for each legal page. */
 const icons: Record<string, string> = {
   "/privacy-policy": "/option-2/legal-privacy.webp",
-  "/policy-for-automation": "/option-2/legal-automation.webp",
-  "/user-data-deletion-request": "/option-2/legal-deletion.webp",
+  "/terms-of-service": "/option-2/legal-automation.webp",
+  "/user-data-deletion": "/option-2/legal-deletion.webp",
 };
 
 export default function Option2Legal({ document, currentPath }: { document: LegalDocument; currentPath: string }) {

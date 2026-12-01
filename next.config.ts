@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     const legal = "privacy-policy|policy-for-automation|user-data-deletion-request";
     return [
+      // the terms and data deletion pages moved to addresses that match their names
+      { source: "/policy-for-automation", destination: "/terms-of-service", permanent: true },
+      { source: "/user-data-deletion-request", destination: "/user-data-deletion", permanent: true },
       { source: "/option-2", destination: "/", permanent: true },
       { source: "/option-3", destination: "/", permanent: true },
       { source: `/option-2/:page(${legal})`, destination: "/:page", permanent: true },

@@ -16,10 +16,10 @@ export const siteConfig = {
   replyTime: process.env.NEXT_PUBLIC_REPLY_TIME ?? "15 min",
   // TODO(owner): the city shown in the announcement bar.
   city: process.env.NEXT_PUBLIC_CITY ?? "Islamabad and Rawalpindi",
-  // TODO(owner): confirm this is the production CRM login URL.
+  // the CRM login page
   signInHref:
     process.env.NEXT_PUBLIC_SIGN_IN_URL ??
-    "https://endpointleads-crm.vercel.app/login",
+    "https://app.endpointleads.com/login",
 };
 
 /** A wa.me link that opens WhatsApp with the message already typed. */

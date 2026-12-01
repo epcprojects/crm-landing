@@ -8,9 +8,9 @@ const document = legalDocuments["user-data-deletion-request"];
 export const metadata: Metadata = legalMetadata(
   "Data Deletion Instructions | Endpoint Leads",
   document.description,
-  "/user-data-deletion-request",
+  "/user-data-deletion",
 );
 
 export default function Option2UserDataDeletionRequestPage() {
-  return <Option2Legal document={document} currentPath="/user-data-deletion-request" />;
+  return <Option2Legal document={document} currentPath="/user-data-deletion" />;
 }

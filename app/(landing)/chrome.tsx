@@ -114,13 +114,13 @@ export function Option2Footer({ onLanding = false }: { onLanding?: boolean }) {
               Privacy &amp; Policy
             </Link>
             <Link
-              href="/policy-for-automation"
+              href="/terms-of-service"
               className="hover:text-[#5b5b63]"
             >
               Terms of service
             </Link>
             <Link
-              href="/user-data-deletion-request"
+              href="/user-data-deletion"
               className="hover:text-[#5b5b63]"
             >
               User data deletion

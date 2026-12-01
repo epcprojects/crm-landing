@@ -9,8 +9,8 @@ import ContactProvider from "./contact";
 
 const legalPages = [
   { label: "Privacy policy", href: "/privacy-policy" },
-  { label: "Automation terms", href: "/policy-for-automation" },
-  { label: "Data deletion", href: "/user-data-deletion-request" },
+  { label: "Automation terms", href: "/terms-of-service" },
+  { label: "Data deletion", href: "/user-data-deletion" },
 ];
 
 type Look = "home" | "option-2";

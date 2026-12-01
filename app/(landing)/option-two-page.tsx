@@ -300,11 +300,11 @@ export default function OptionTwoPage() {
                   Stop chasing leads. Start closing them.
                 </p>
                 <h1 className="text-[2rem] sm:text-[clamp(2.25rem,5vw,3.75rem)] lg:text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-balance">
-                  Manage your complete <span className="whitespace-nowrap">real estate</span> business from one place.
+                  AI powered <span className="whitespace-nowrap">Real Estate</span> Business Management Software
                 </h1>
                 <p className="max-w-[34rem] text-[16px] leading-relaxed text-[#3d3d44] sm:text-[18px]">
-                  Endpoint Leads is a real estate CRM that gives owners and agents one place to manage leads,
-                  client conversations, projects, follow-ups and team activity.
+                  Endpoint Leads is an advanced AI powered Real Estate business management solution. Manage all
+                  your Clients, Leads and Agent&apos;s activity from one place and Scale your business fast.
                 </p>
                 {/* two key numbers with clay icons; the numbers count up from zero as
                     they come into view. Two frosted cards: on phones each card is

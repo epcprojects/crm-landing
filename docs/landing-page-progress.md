@@ -47,7 +47,7 @@ Reset on 2026-11-19: earlier strategy, visual direction and hero were rejected b
 ## Pre-launch blockers
 
 - "Book a demo" destination: set `NEXT_PUBLIC_DEMO_URL` (WhatsApp / email / calendar link). Currently `#demo` (goes nowhere).
-- Confirm the sign-in URL: `NEXT_PUBLIC_SIGN_IN_URL` defaults to https://endpointleads-crm.vercel.app/login (inherited from the rejected draft, unverified).
+- Sign-in URL: `NEXT_PUBLIC_SIGN_IN_URL` defaults to https://app.endpointleads.com/login.
 - Confirm audience and the reversed logo. Share image (OG) and favicon not done.
 
 ## Do NOT market (verified unfinished in CRM code)
