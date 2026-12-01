@@ -20,11 +20,22 @@ type Feature = {
   focus: string;
   /** the icon's accent colour, used for the soft tile behind it */
   tint: string;
-  /** a wider card for a long title: two cards wide on laptops, the full row on tablets */
-  wide?: boolean;
+  /** the big card: the space of four cards on laptops (two wide, two tall), a full row on tablets */
+  big?: boolean;
 };
 
 const features: Feature[] = [
+  {
+    title: "AI-Powered Lead Qualifications through Social Media",
+    line: "AI reads your Facebook, Instagram and WhatsApp enquiries and marks the serious buyers, so agents call the right people first.",
+    tags: ["Facebook", "Instagram", "WhatsApp"],
+    icon: "/option-2/feat-ai.webp",
+    photo: "/option-2/feat-1.webp",
+    focus: "50% 15%",
+    alt: "AI sorting social media enquiries into qualified leads",
+    tint: "#7c5ce0",
+    big: true,
+  },
   {
     title: "Leads and clients management",
     line: "Every enquiry lands on one file with its project, agent, calls and WhatsApp chats, so nothing gets lost between agents.",
@@ -145,16 +156,6 @@ const features: Feature[] = [
     alt: "A support specialist with a headset",
     tint: "#e06a8c",
   },
-  {
-    title: "Social media leads qualified by AI",
-    line: "AI reads your Facebook, Instagram and WhatsApp enquiries and marks the serious buyers, so agents call the right people first.",
-    tags: ["Facebook", "Instagram", "WhatsApp"],
-    icon: "/option-2/feat-ai.webp",
-    photo: "/option-2/feat-1.webp",
-    focus: "50% 15%",
-    alt: "AI sorting social media enquiries into qualified leads",
-    tint: "#7c5ce0",
-  },
 ];
 
 const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
@@ -191,30 +192,40 @@ export default function FeaturesList() {
           </p>
         </div>
 
-        {/* the cards: four per row from laptops up, two on tablets, one on phones; a short last
-            row sits in the centre. A wide card (the AI one) is two cards wide on laptops and the
-            full row on tablets, so its long title still fits on two lines. */}
-        <ul className="flex flex-wrap justify-center gap-3 sm:gap-4 lg:gap-5">
+        {/* the cards, all the same height: four per row from laptops up, two on tablets, one on phones.
+            The big card (the AI one) comes first and takes the space of four cards on laptops
+            (two wide, two tall) and a full row on tablets, so every row stays full. */}
+        <ul className="grid auto-rows-fr gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {features.map((f) => (
             // a light gray card with a soft border
             <li
               key={f.title}
-              className={`group flex w-full rounded-[20px] border border-[#eceef2] bg-[#f6f7f9] p-5 transition-colors duration-300 hover:border-[#d9dce3] sm:rounded-[24px] sm:p-6 lg:p-5 ${
-                f.wide ? "lg:w-[calc((100%-1.25rem)/2)]" : "sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3.75rem)/4)]"
+              className={`group flex rounded-[20px] border border-[#eceef2] bg-[#f6f7f9] p-5 transition-colors duration-300 hover:border-[#d9dce3] sm:rounded-[24px] sm:p-6 ${
+                f.big ? "sm:col-span-2 lg:row-span-2 lg:p-8" : "lg:p-5"
               }`}
             >
               <div className="flex min-w-0 flex-1 flex-col">
                 {/* the clay icon on a white tile with a light gray border, above the title */}
                 <span
-                  className={`grid size-12 flex-none place-items-center rounded-2xl border border-[#e6e8ec] bg-white transition-transform duration-300 ${ease} group-hover:scale-105 sm:size-14`}
+                  className={`grid flex-none place-items-center rounded-2xl border border-[#e6e8ec] bg-white transition-transform duration-300 ${ease} group-hover:scale-105 ${
+                    f.big ? "size-14 sm:size-16 lg:size-20" : "size-12 sm:size-14"
+                  }`}
                 >
-                  <Image src={f.icon} alt="" width={96} height={96} className="size-7 drop-shadow-[0_4px_6px_rgba(17,17,19,0.12)] sm:size-9" />
+                  <Image
+                    src={f.icon}
+                    alt=""
+                    width={128}
+                    height={128}
+                    className={`drop-shadow-[0_4px_6px_rgba(17,17,19,0.12)] ${f.big ? "size-9 sm:size-11 lg:size-14" : "size-7 sm:size-9"}`}
+                  />
                 </span>
-                {/* the title */}
-                <div className="flex min-w-0 flex-1 flex-col pt-5 sm:pt-7">
+                {/* the title; the big card's sits at the bottom */}
+                <div className={`flex min-w-0 flex-1 flex-col pt-5 sm:pt-7 ${f.big ? "justify-end" : ""}`}>
                   <h3
-                    className={`text-[17px] !font-medium leading-snug tracking-[-0.02em] text-[#111113] sm:text-[19px] lg:text-[22px] lg:leading-tight ${
-                      f.wide ? "lg:max-w-[420px] lg:text-balance" : "lg:max-w-[212px]"
+                    className={`!font-medium tracking-[-0.02em] text-[#111113] ${
+                      f.big
+                        ? "text-[22px] leading-tight sm:text-[28px] lg:text-[34px] text-balance"
+                        : "text-[17px] leading-snug sm:text-[19px] lg:max-w-[212px] lg:text-[22px] lg:leading-tight"
                     }`}
                   >
                     {f.title}
