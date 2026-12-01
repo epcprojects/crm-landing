@@ -20,6 +20,8 @@ type Feature = {
   focus: string;
   /** the icon's accent colour, used for the soft tile behind it */
   tint: string;
+  /** a wider card for a long title: two cards wide on laptops, the full row on tablets */
+  wide?: boolean;
 };
 
 const features: Feature[] = [
@@ -74,7 +76,7 @@ const features: Feature[] = [
     tint: "#4a8ee8",
   },
   {
-    title: "Role-based control",
+    title: "Role-based access control",
     line: "Give each person a role, so agents see only their own clients while managers and owners see the whole office.",
     tags: ["Owner", "Manager", "Agent"],
     icon: "/option-2/feat-soft-9.webp",
@@ -104,7 +106,7 @@ const features: Feature[] = [
     tint: "#22b5d6",
   },
   {
-    title: "Mobile app for your team",
+    title: "Mobile app for your team",
     line: "Agents update clients from the site visit itself. The same file is waiting on the office laptop when they are back.",
     tags: ["Android and iPhone", "On site", "Always in sync"],
     icon: "/option-2/feat-soft-5.webp",
@@ -134,7 +136,7 @@ const features: Feature[] = [
     tint: "#7cb342",
   },
   {
-    title: "Complete support, 9 to 5",
+    title: "Complete support, 9 to 5",
     line: "A real person is a call or a message away, Monday to Saturday from 9 to 5, whenever your team needs a hand.",
     tags: ["Monday to Saturday", "Calls and chat", "Real people"],
     icon: "/option-2/feat-soft-6.webp",
@@ -142,6 +144,16 @@ const features: Feature[] = [
     focus: "50% 15%",
     alt: "A support specialist with a headset",
     tint: "#e06a8c",
+  },
+  {
+    title: "Social media leads qualified by AI",
+    line: "AI reads your Facebook, Instagram and WhatsApp enquiries and marks the serious buyers, so agents call the right people first.",
+    tags: ["Facebook", "Instagram", "WhatsApp"],
+    icon: "/option-2/feat-ai.webp",
+    photo: "/option-2/feat-1.webp",
+    focus: "50% 15%",
+    alt: "AI sorting social media enquiries into qualified leads",
+    tint: "#7c5ce0",
   },
 ];
 
@@ -179,11 +191,18 @@ export default function FeaturesList() {
           </p>
         </div>
 
-        {/* the cards, all the same height: three per row from laptops up, two on tablets, one on phones */}
-        <ul className="grid auto-rows-fr gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
+        {/* the cards: four per row from laptops up, two on tablets, one on phones; a short last
+            row sits in the centre. A wide card (the AI one) is two cards wide on laptops and the
+            full row on tablets, so its long title still fits on two lines. */}
+        <ul className="flex flex-wrap justify-center gap-3 sm:gap-4 lg:gap-5">
           {features.map((f) => (
-            // a light gray card with a soft border; every card is the same height
-            <li key={f.title} className="group flex rounded-[20px] border border-[#eceef2] bg-[#f6f7f9] p-5 transition-colors duration-300 hover:border-[#d9dce3] sm:rounded-[24px] sm:p-6">
+            // a light gray card with a soft border
+            <li
+              key={f.title}
+              className={`group flex w-full rounded-[20px] border border-[#eceef2] bg-[#f6f7f9] p-5 transition-colors duration-300 hover:border-[#d9dce3] sm:rounded-[24px] sm:p-6 lg:p-5 ${
+                f.wide ? "lg:w-[calc((100%-1.25rem)/2)]" : "sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3.75rem)/4)]"
+              }`}
+            >
               <div className="flex min-w-0 flex-1 flex-col">
                 {/* the clay icon on a white tile with a light gray border, above the title */}
                 <span
@@ -191,17 +210,15 @@ export default function FeaturesList() {
                 >
                   <Image src={f.icon} alt="" width={96} height={96} className="size-7 drop-shadow-[0_4px_6px_rgba(17,17,19,0.12)] sm:size-9" />
                 </span>
-                {/* the title, description and tags in one block */}
-                <div className="flex min-w-0 flex-1 flex-col pt-4 sm:pt-5">
-                  <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.02em] text-[#111113] sm:text-[19px]">{f.title}</h3>
-                  <p className="pt-1.5 text-[14px] leading-relaxed text-[#5b5b63] sm:text-[15px]">{f.line}</p>
-                  <ul className="mt-auto flex flex-wrap gap-1.5 pt-3.5 sm:gap-2">
-                    {f.tags.map((t) => (
-                      <li key={t} className="rounded-full bg-white px-3 py-1 text-[12px] font-medium text-[#3d3d44] shadow-[0_0_0_1px_rgba(16,24,40,0.06)] sm:text-[13px]">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
+                {/* the title */}
+                <div className="flex min-w-0 flex-1 flex-col pt-5 sm:pt-7">
+                  <h3
+                    className={`text-[17px] !font-medium leading-snug tracking-[-0.02em] text-[#111113] sm:text-[19px] lg:text-[22px] lg:leading-tight ${
+                      f.wide ? "lg:max-w-[420px] lg:text-balance" : "lg:max-w-[212px]"
+                    }`}
+                  >
+                    {f.title}
+                  </h3>
                 </div>
               </div>
             </li>

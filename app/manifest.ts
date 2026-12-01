@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Endpoint Leads | Real Estate CRM",
     short_name: "Endpoint Leads",
     description:
-      "Endpoint Leads is an advanced AI powered Real Estate business management solution. Manage all your Clients, Leads and Agent's activity from one place and Scale your business fast.",
+      "Endpoint Leads is an advanced AI-Powered Real Estate business management solution. Manage all your Clients, Leads and Agent's activity from one place and Scale your business fast.",
     start_url: "/",
     scope: "/",
     display: "standalone",

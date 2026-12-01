@@ -300,7 +300,7 @@ export default function OptionTwoPage() {
                   Stop chasing leads. Start closing them.
                 </p>
                 <h1 className="text-[1.85rem] sm:text-[clamp(2rem,4.4vw,3.25rem)] lg:text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.045em] text-balance">
-                  AI powered <span className="whitespace-nowrap">Real Estate</span> Business Management{" "}
+                  AI-Powered <span className="whitespace-nowrap">Real Estate</span> Business Management{" "}
                   {/* the green hand-drawn underline, as on the other headings */}
                   <span className="relative inline-block">
                     Software
@@ -316,7 +316,7 @@ export default function OptionTwoPage() {
                   </span>
                 </h1>
                 <p className="max-w-[34rem] text-[16px] leading-relaxed text-[#3d3d44] sm:text-[18px]">
-                  Endpoint Leads is an advanced AI powered Real Estate business management solution. Manage all
+                  Endpoint Leads is an advanced AI-Powered Real Estate business management solution. Manage all
                   your Clients, Leads and Agent&apos;s activity from one place and Scale your business fast.
                 </p>
                 {/* two key numbers with clay icons; the numbers count up from zero as
