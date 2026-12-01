@@ -299,8 +299,21 @@ export default function OptionTwoPage() {
                   </span>
                   Stop chasing leads. Start closing them.
                 </p>
-                <h1 className="text-[2rem] sm:text-[clamp(2.25rem,5vw,3.75rem)] lg:text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-balance">
-                  AI powered <span className="whitespace-nowrap">Real Estate</span> Business Management Software
+                <h1 className="text-[1.85rem] sm:text-[clamp(2rem,4.4vw,3.25rem)] lg:text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.045em] text-balance">
+                  AI powered <span className="whitespace-nowrap">Real Estate</span> Business Management{" "}
+                  {/* the green hand-drawn underline, as on the other headings */}
+                  <span className="relative inline-block">
+                    Software
+                    <svg aria-hidden="true" viewBox="0 0 240 20" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-3 left-0 h-[0.3em] w-full">
+                      <defs>
+                        <linearGradient id="hero-underline" x1="0" x2="1" y1="0" y2="0">
+                          <stop offset="0" stopColor="#4ade80" />
+                          <stop offset="1" stopColor="#16a34a" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M4 14 C 60 6, 150 4, 236 9" pathLength={1} fill="none" stroke="url(#hero-underline)" strokeWidth="6" strokeLinecap="round" className="underline-draw" />
+                    </svg>
+                  </span>
                 </h1>
                 <p className="max-w-[34rem] text-[16px] leading-relaxed text-[#3d3d44] sm:text-[18px]">
                   Endpoint Leads is an advanced AI powered Real Estate business management solution. Manage all
@@ -531,7 +544,22 @@ export default function OptionTwoPage() {
             {/* closing call to action */}
             <section className="relative px-4 py-8 text-center sm:px-10 sm:pb-20 sm:pt-32">
               <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 sm:gap-5">
-                <h2 className="text-[2rem] sm:text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-[1.03] tracking-[-0.04em]">Ready to get started</h2>
+                <h2 className="text-[2rem] sm:text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-[1.03] tracking-[-0.04em]">
+                  Ready to get{" "}
+                  {/* the same green hand-drawn underline as the other section headings */}
+                  <span className="relative inline-block">
+                    started
+                    <svg aria-hidden="true" viewBox="0 0 240 20" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-3 left-0 h-[0.3em] w-full">
+                      <defs>
+                        <linearGradient id="cta-underline" x1="0" x2="1" y1="0" y2="0">
+                          <stop offset="0" stopColor="#4ade80" />
+                          <stop offset="1" stopColor="#16a34a" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M4 14 C 60 6, 150 4, 236 9" pathLength={1} fill="none" stroke="url(#cta-underline)" strokeWidth="6" strokeLinecap="round" className="underline-draw" />
+                    </svg>
+                  </span>
+                </h2>
                 <p className="text-[15px] text-[#3d3d44] sm:text-[17px]">A free 20-minute demo with your own team and clients in mind.</p>
                 <DemoButton>Book your free demo</DemoButton>
               </div>
