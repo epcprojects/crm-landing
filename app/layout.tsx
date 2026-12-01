@@ -26,9 +26,9 @@ const labelMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Endpoint Leads | Every client. Every conversation. Every next step.",
+  title: "AI powered Real Estate Business Management Software | Endpoint Leads",
   description:
-    "Manage your real estate clients and agents from one workspace. See who spoke to each client, what was discussed, and what needs attention next.",
+    "Endpoint Leads is an advanced AI powered Real Estate business management solution. Manage all your Clients, Leads and Agent's activity from one place and Scale your business fast.",
   applicationName: "Endpoint Leads",
   metadataBase: new URL(siteUrl),
   authors: [{ name: "Endpoint Clients", url: siteUrl }],
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Endpoint Leads",
-    title: "Endpoint Leads | Real estate CRM for your whole office",
+    title: "AI powered Real Estate Business Management Software | Endpoint Leads",
     description:
-      "Manage your complete real estate business from one place: leads, agents, projects and follow-ups in one CRM.",
+      "Endpoint Leads is an advanced AI powered Real Estate business management solution. Manage all your Clients, Leads and Agent's activity from one place and Scale your business fast.",
     locale: "en_US",
     url: "/",
     images: [
@@ -65,9 +65,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Endpoint Leads | Real estate CRM for your whole office",
+    title: "AI powered Real Estate Business Management Software | Endpoint Leads",
     description:
-      "Manage your complete real estate business from one place: leads, agents, projects and follow-ups in one CRM.",
+      "Endpoint Leads is an advanced AI powered Real Estate business management solution. Manage all your Clients, Leads and Agent's activity from one place and Scale your business fast.",
     images: [
       {
         url: "/og/og-wide.jpg",

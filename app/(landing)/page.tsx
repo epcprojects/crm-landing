@@ -6,9 +6,9 @@ import StructuredData from "./structured-data";
 // so it adds nothing to the address and this page is served at "/".
 
 export const metadata: Metadata = {
-  title: "Real Estate CRM for Leads, Agents & Follow-Ups | Endpoint Leads",
+  title: "AI powered Real Estate Business Management Software | Endpoint Leads",
   description:
-    "Endpoint Leads is a real estate CRM for managing leads, agents, client conversations, projects and follow-ups from one web-based workspace.",
+    "Endpoint Leads is an advanced AI powered Real Estate business management solution. Manage all your Clients, Leads and Agent's activity from one place and Scale your business fast.",
   alternates: { canonical: "/" },
   robots: {
     index: true,
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    title: "Real Estate CRM for Leads, Agents & Follow-Ups | Endpoint Leads",
+    title: "AI powered Real Estate Business Management Software | Endpoint Leads",
     description:
-      "Manage leads, agents, client conversations, projects and follow-ups from one web-based real estate CRM.",
+      "Endpoint Leads is an advanced AI powered Real Estate business management solution. Manage all your Clients, Leads and Agent's activity from one place and Scale your business fast.",
     images: [
       { url: "/og/og-wide.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Endpoint Leads real estate CRM on a laptop and phone" },
       { url: "/og/og-square.jpg", width: 1080, height: 1080, type: "image/jpeg", alt: "Endpoint Leads real estate CRM on a laptop and phone" },
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Real Estate CRM for Leads, Agents & Follow-Ups | Endpoint Leads",
+    title: "AI powered Real Estate Business Management Software | Endpoint Leads",
     description:
-      "Manage leads, agents, client conversations, projects and follow-ups from one web-based real estate CRM.",
+      "Endpoint Leads is an advanced AI powered Real Estate business management solution. Manage all your Clients, Leads and Agent's activity from one place and Scale your business fast.",
     images: [{ url: "/og/og-wide.jpg", alt: "Endpoint Leads real estate CRM on a laptop and phone" }],
   },
 };
