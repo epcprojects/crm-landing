@@ -6,7 +6,7 @@ import { legalMetadata } from "../legal-metadata";
 const document = legalDocuments["user-data-deletion-request"];
 
 export const metadata: Metadata = legalMetadata(
-  "Data Deletion Instructions | Endpoint Leads",
+  "Data Deletion Instructions | EndPoint Leads",
   document.description,
   "/user-data-deletion",
 );

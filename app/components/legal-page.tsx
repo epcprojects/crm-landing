@@ -4,6 +4,7 @@ import SiteFooter from "./site-footer";
 import SiteHeader from "./site-header";
 import type { LegalDocument } from "../legal-content";
 import LegalToc from "./legal-toc";
+import LegalMobileToc from "./legal-mobile-toc";
 import BackToTop from "./back-to-top";
 import ContactProvider from "./contact";
 
@@ -245,21 +246,11 @@ export function LegalBody({
                 ))}
               </ul>
             </details>
-            <details className="group border-y border-black/10 py-3">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-[14px] font-bold text-ink marker:content-none">
-                On this page
-                <span aria-hidden="true" className={`${look.accent} transition-transform group-open:rotate-45`}>+</span>
-              </summary>
-              <ol className="mt-3 max-h-64 space-y-1 overflow-y-auto border-l border-black/10 pl-3">
-                {sections.map((section) => (
-                  <li key={section.text}>
-                    <a href={`#${slugify(section.text)}`} className={`block py-1.5 text-[13px] font-semibold leading-snug text-body ${look.hoverAccent}`}>
-                      {section.text}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </details>
+            <LegalMobileToc
+              sections={sections.map((section) => ({ text: section.text, href: `#${slugify(section.text)}` }))}
+              accent={look.accent}
+              hoverAccent={look.hoverAccent}
+            />
           </div>
 
           <article className="min-w-0 max-w-[46rem] lg:col-start-1 lg:row-start-1">
