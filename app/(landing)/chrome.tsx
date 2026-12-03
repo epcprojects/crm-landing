@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import OpenContact from "../components/open-contact";
 import { siteConfig } from "../site-config";
-import { DemoButton } from "./demo-button";
+import { ExplainerVideoButton } from "./explainer-video";
 import MobileMenu from "./mobile-menu";
 
 const sections = [
@@ -56,9 +56,9 @@ export function Option2Header({ onLanding = false }: { onLanding?: boolean }) {
             </a>
           ))}
         </span>
-        {/* the button sits in the bar from md up; on phones it moves into the menu */}
+        {/* the explainer video button sits in the bar from md up; it opens the video in a popup */}
         <span className="hidden md:block">
-          <DemoButton size="sm">Book your free demo</DemoButton>
+          <ExplainerVideoButton />
         </span>
         <MobileMenu links={nav} />
       </nav>
