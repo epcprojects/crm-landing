@@ -18,7 +18,7 @@ const groups = [
     title: "Legal",
     links: [
       { label: "Privacy policy", href: "/privacy-policy" },
-      { label: "Automation terms", href: "/terms-of-service" },
+      { label: "Terms of Service", href: "/terms-of-service" },
       { label: "Data deletion", href: "/user-data-deletion" },
     ],
   },
@@ -81,7 +81,7 @@ export default function SiteFooter() {
           ))}
         </div>
         <div className="border-t border-white/10 py-7 sm:py-8">
-          <p className="text-[13px] text-white/60">© 2026 Endpoint Leads</p>
+          <p className="text-[13px] text-white/60">© 2026 EndPoint Leads</p>
         </div>
       </div>
       </div>

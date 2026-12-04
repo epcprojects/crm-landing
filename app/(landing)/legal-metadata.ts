@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 // openGraph or twitter on a page replaces the layout's, so the share images and
 // site name are repeated here to keep the same preview picture as the home page.
 const images = [
-  { url: "/og/og-wide.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Endpoint Leads real estate CRM on a laptop and phone" },
-  { url: "/og/og-square.jpg", width: 1080, height: 1080, type: "image/jpeg", alt: "Endpoint Leads real estate CRM on a laptop and phone" },
+  { url: "/og/og-wide.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "EndPoint Leads real estate CRM on a laptop and phone" },
+  { url: "/og/og-square.jpg", width: 1080, height: 1080, type: "image/jpeg", alt: "EndPoint Leads real estate CRM on a laptop and phone" },
 ];
 
 export function legalMetadata(title: string, description: string, path: string): Metadata {
@@ -15,7 +15,7 @@ export function legalMetadata(title: string, description: string, path: string):
     alternates: { canonical: path },
     openGraph: {
       type: "website",
-      siteName: "Endpoint Leads",
+      siteName: "EndPoint Leads",
       locale: "en_US",
       url: path,
       title,

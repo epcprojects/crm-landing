@@ -34,12 +34,12 @@ export function Option2Header({ onLanding = false }: { onLanding?: boolean }) {
       >
         <a
           href={onLanding ? "#top" : "/"}
-          aria-label="Endpoint Leads home"
+          aria-label="EndPoint Leads home"
           className="flex-none"
         >
           <Image
             src="/option-2/endpoint-leads-teal.svg"
-            alt="Endpoint Leads"
+            alt="EndPoint Leads"
             width={1656}
             height={708}
             className="-my-2 h-14 w-auto"
@@ -75,7 +75,7 @@ export function Option2Footer({ onLanding = false }: { onLanding?: boolean }) {
           <div className="col-span-2 flex flex-col gap-4 sm:col-span-1">
             <Image
               src="/option-2/endpoint-leads-teal.svg"
-              alt="Endpoint Leads"
+              alt="EndPoint Leads"
               width={1656}
               height={708}
               className="-mb-6 h-20 w-auto self-center sm:-mb-7 sm:-ml-[23px] sm:h-24 sm:self-start"
@@ -117,7 +117,7 @@ export function Option2Footer({ onLanding = false }: { onLanding?: boolean }) {
               href="/terms-of-service"
               className="hover:text-[#5b5b63]"
             >
-              Terms of service
+              Terms of Service
             </Link>
             <Link
               href="/user-data-deletion"
@@ -133,7 +133,7 @@ export function Option2Footer({ onLanding = false }: { onLanding?: boolean }) {
         {/* centred on phones; from tablets up, one line at each end */}
         <div className="flex flex-col justify-between gap-2 border-t border-black/[0.08] pt-4 text-center text-[12.5px] text-[#5b5b63] sm:flex-row sm:gap-3 sm:pt-6 sm:text-left sm:text-[13px]">
           <span>
-            © 2026 Endpoint Leads <span aria-hidden="true" className="mx-2 inline-block size-1 rounded-full bg-[#5b5b63] align-middle" /> A product of{" "}
+            © 2026 EndPoint Leads <span aria-hidden="true" className="mx-2 inline-block size-1 rounded-full bg-[#5b5b63] align-middle" /> A product of{" "}
             <a
               href="https://www.endpointclients.com/"
               target="_blank"

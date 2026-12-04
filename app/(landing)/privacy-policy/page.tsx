@@ -6,7 +6,7 @@ import { legalMetadata } from "../legal-metadata";
 const document = legalDocuments["privacy-policy"];
 
 export const metadata: Metadata = legalMetadata(
-  "Privacy Policy | Endpoint Leads",
+  "Privacy Policy | EndPoint Leads",
   document.description,
   "/privacy-policy",
 );

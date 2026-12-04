@@ -10,7 +10,7 @@ import ContactProvider from "./contact";
 
 const legalPages = [
   { label: "Privacy policy", href: "/privacy-policy" },
-  { label: "Automation terms", href: "/terms-of-service" },
+  { label: "Terms of Service", href: "/terms-of-service" },
   { label: "Data deletion", href: "/user-data-deletion" },
 ];
 

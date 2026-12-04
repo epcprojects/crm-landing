@@ -6,7 +6,7 @@ import { legalMetadata } from "../legal-metadata";
 const document = legalDocuments["policy-for-automation"];
 
 export const metadata: Metadata = legalMetadata(
-  "Terms of Service | Endpoint Leads",
+  "Terms of Service | EndPoint Leads",
   document.description,
   "/terms-of-service",
 );
