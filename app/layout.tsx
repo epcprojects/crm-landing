@@ -129,6 +129,18 @@ function gtag(){dataLayer.push(arguments);}
 gtag("js", new Date());`}
         </Script>
         <Script id="gtm" src="https://www.googletagmanager.com/gtm.js?id=GTM-MQ2WRJMD" strategy="afterInteractive" />
+        {/* Google Ads global site tag (AW-18603780871) */}
+        <Script
+          id="google-ads-gtag"
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18603780871"
+          strategy="afterInteractive"
+        />
+        <Script id="google-ads-config" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+window.gtag("js", new Date());
+window.gtag("config", "AW-18603780871");`}
+        </Script>
       </body>
     </html>
   );
