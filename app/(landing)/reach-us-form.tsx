@@ -33,7 +33,9 @@ type Errors = Partial<Record<Checked, string>>;
 function trackDemoConversion() {
   const gtag = (window as typeof window & { gtag?: (...args: unknown[]) => void }).gtag;
   if (typeof gtag === "function") {
-    gtag("event", "conversion", { send_to: "AW-18603780871" });
+    gtag("event", "conversion", {
+      send_to: "AW-18603780871/_W1CCIu1scQdEIFW_KZF",
+    });
   }
 }
 
