@@ -30,6 +30,13 @@ type Answers = { businessName: string; teamSize: string; challenge: string; full
 type Checked = "businessName" | "fullName" | "phone" | "email" | "challenge";
 type Errors = Partial<Record<Checked, string>>;
 
+function trackDemoConversion() {
+  const gtag = (window as typeof window & { gtag?: (...args: unknown[]) => void }).gtag;
+  if (typeof gtag === "function") {
+    gtag("event", "conversion", { send_to: "AW-18603780871" });
+  }
+}
+
 // the order the cursor visits fields with a problem
 const order: Checked[] = ["businessName", "fullName", "phone", "email", "challenge"];
 
@@ -155,6 +162,7 @@ export default function ReachUsForm({
       });
       if (!response.ok) throw new Error("The request could not be saved.");
       const reply = (await response.json()) as { duplicate?: boolean };
+      if (!reply.duplicate) trackDemoConversion();
       const done: DemoResult = {
         kind: reply.duplicate ? "duplicate" : "saved",
         firstName: a.fullName.trim().split(/\s+/)[0] || "there",
