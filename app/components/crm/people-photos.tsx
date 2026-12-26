@@ -35,6 +35,20 @@ function Chip({ icon, tone, title, line, className = "", i = 0 }: { icon: ReactN
   );
 }
 
+/** The short version for the business grid: one pill with the icon and the title only, so it covers little of the photo. */
+function Pill({ icon, tone, title, className = "", i = 0 }: { icon: ReactNode; tone: string; title: string; className?: string; i?: number }) {
+  return (
+    <div className={`pw-in absolute z-10 ${className}`} style={{ "--i": i } as CSSProperties}>
+      <div className="pw-float flex items-center gap-1.5 rounded-full border border-white/70 bg-white/95 py-1 pl-1 pr-3 shadow-[0_12px_28px_-14px_rgba(17,17,19,0.55)] backdrop-blur transition-transform duration-500 group-hover:-translate-y-1" style={{ "--f": `${-i * 1.3}s` } as CSSProperties}>
+        <span className="grid size-6 shrink-0 place-items-center rounded-full" style={{ backgroundColor: `${tone}1a`, color: tone }}>
+          {icon}
+        </span>
+        <span className="whitespace-nowrap text-[12px] font-semibold leading-none text-gray-900">{title}</span>
+      </div>
+    </div>
+  );
+}
+
 /** One step of the flow on the big photo: the app's card, with a dot on the line that joins the steps. */
 function Step({ icon, tone, title, line, i, last = false }: { icon: ReactNode; tone: string; title: string; line: string; i: number; last?: boolean }) {
   return (
@@ -98,25 +112,31 @@ const tiles: {
   kind: string;
   area: string;
   chip: { icon: ReactNode; tone: string; title: string; line: string };
+  /** put the card at the bottom right, where it covers no face */
+  chipRight?: boolean;
+  /** where the photo is anchored when it fills its tile, so no head is cut off */
+  focus?: string;
 }[] = [
   {
-    src: "/people/biz-buyer.webp",
-    alt: "A young man in a cafe smiling as he types a message on his phone",
+    src: "/people/world-buyer.webp",
+    alt: "A businesswoman in an office lobby smiling as she reads a message on her phone",
     caption: "A customer asks a question",
     kind: "Your customers",
     area: "col-span-2 row-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-1",
-    chip: { icon: <WhatsAppIcon size={16} />, tone: "#25D366", title: "New enquiry", line: "Bilal Ahmed" },
+    chip: { icon: <WhatsAppIcon size={16} />, tone: "#25D366", title: "New enquiry", line: "Amara Okafor" },
   },
   {
-    src: "/people/biz-gym.webp",
-    alt: "A gym trainer welcoming a new member",
+    src: "/people/world-gym.webp",
+    alt: "A gym trainer shaking hands with a new member",
     caption: "A gym signs up a new member",
     kind: "Gyms",
     area: "col-span-2 lg:col-start-2 lg:row-start-1",
     chip: { icon: <UserCirclePlus weight="fill" className="size-4" />, tone: "#6719FC", title: "Lead assigned", line: "To Hamza" },
+    chipRight: true,
+    focus: "object-top",
   },
   {
-    src: "/people/biz-clinic.webp",
+    src: "/people/mix-clinic.webp",
     alt: "A clinic receptionist on a headset call at the front desk",
     caption: "A clinic books an appointment",
     kind: "Clinics",
@@ -124,18 +144,19 @@ const tiles: {
     chip: { icon: <Phone weight="fill" className="size-4" />, tone: "#0BA5EC", title: "Appointment booked", line: "Thu, 11:00 am" },
   },
   {
-    src: "/people/biz-cars.webp",
-    alt: "A car salesman handing keys to a happy customer",
+    src: "/people/mix-cars.webp",
+    alt: "A car salesman in a suit handing keys to a happy customer",
     caption: "A showroom closes a sale",
     kind: "Car showrooms",
     area: "lg:col-start-2 lg:row-start-2",
     chip: { icon: <Trophy weight="fill" className="size-4" />, tone: "#F79009", title: "Deal closed", line: "Car sold today" },
   },
   {
-    src: "/people/biz-salon.webp",
-    alt: "A salon owner at her reception with a tablet",
+    src: "/people/world-salon3.webp",
+    alt: "A salon owner at her reception checking bookings on a tablet",
     caption: "A salon fills its week",
     kind: "Salons",
+    focus: "object-[70%_top]",
     area: "col-span-2 lg:col-start-3 lg:row-start-2",
     chip: { icon: <Buildings weight="fill" className="size-4" />, tone: "#17B26A", title: "18 bookings", line: "This week" },
   },
@@ -158,8 +179,8 @@ export function PeopleBento() {
         <Reveal className="grid auto-rows-[200px] grid-cols-2 gap-3 sm:auto-rows-[260px] sm:gap-4 lg:grid-cols-4 lg:grid-rows-[300px_300px] lg:gap-4">
           {tiles.map((t, i) => (
             <figure key={t.src} className={`group relative overflow-hidden rounded-[22px] bg-gray-100 sm:rounded-[26px] ${t.area}`}>
-              <Image src={t.src} alt={t.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
-              <Chip i={i} className="left-3 top-3 max-sm:origin-top-left max-sm:scale-[0.85] sm:left-4 sm:top-4" {...t.chip} />
+              <Image src={t.src} alt={t.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] ${t.focus ?? ""}`} />
+              <Pill i={i} className={t.chipRight ? "bottom-3 right-3 sm:bottom-4 sm:right-4" : "left-3 top-3 sm:left-4 sm:top-4"} icon={t.chip.icon} tone={t.chip.tone} title={t.chip.title} />
               {/* the kind of business, as one short frosted label at the foot of the photo */}
               <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(180deg,transparent,rgba(17,17,19,0.35))]" />
               <figcaption className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4">
