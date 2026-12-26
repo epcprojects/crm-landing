@@ -33,6 +33,7 @@ import WhatsappIcon from "../components/whatsapp-icon";
 import { DemoButton } from "./demo-button";
 import Devices from "./devices";
 import { PeopleBento, StoryPhoto } from "../components/crm/people-photos";
+import { Industries } from "../components/crm/industries";
 import ShowcaseDraft from "./showcase-draft";
 import Testimonials from "./testimonials";
 import PricingPlans from "./pricing-plans";
@@ -471,6 +472,7 @@ export default function OptionTwoPage() {
           {/* features: every feature on a card, two per row */}
           <FeaturesList />
           <AssistantsDraft />
+          <Industries />
           <HowDraft />
           {/* the old "why Endpoint Leads" card deck, hidden for now */}
           {SHOW_WHY_COPY && <WhyStackCopy />}

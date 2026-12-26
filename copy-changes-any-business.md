@@ -151,3 +151,15 @@ Photos that still show property: the feature cards' photos for "Unlimited projec
 
 | 103 | Book a demo form question | `(landing)/reach-us-form.tsx` | What is your biggest challenge with managing your Real-Estate Business? | What is your biggest challenge with managing your business? |
 | 104 | Hero, the line under the headline | `(landing)/option-two-page.tsx` | …built-in AI assistants reply to buyers… | …built-in AI assistants reply to customers… |
+
+## Part 3: Sign in and Get started links (not committed yet)
+
+The "more human" look changes (H1 to H7) were tried and fully reverted; the page looks as it did in commit `2e78f17`.
+
+| # | What changed | Where |
+|---|---|---|
+| H8 | Sign in (header, phone menu, footer) now goes to https://beta.endpointleads.com/login?returnurl=%2Fapprovals instead of https://app.endpointleads.com/login | `site-config.ts` |
+| H9 | Get started now goes to https://beta.endpointleads.com/signup instead of https://app.endpointleads.com/signup | `site-config.ts` |
+| H10 | New "Industries" section, above How it works: industry tabs (coloured icons) and, for the chosen industry, its workflows as cards with numbered steps and how the sale ends; 44 workflows in 10 industries from the Universal Leads Management SaaS document (section 3). To remove it, delete the `<Industries />` line | `components/crm/industries.tsx`, `(landing)/option-two-page.tsx` |
+| H11 | Industries section: plain step pills (no numbers), selected tab in brand purple, and 3D icons made in Higgsfield on every tab, the panel header and the "Ends with" line (a trophy on a soft green strip) | `components/crm/industries.tsx`, `public/industries/*.webp` |
+| H12 | Industries cards: smaller 3D icons in the tab pills with more left padding, a divider under each workflow title, step pills limited to two lines with a "+N" pill that opens the rest, and a small green verified tick right after the result (e.g. "Verified sale") | `components/crm/industries.tsx`, `public/industries/verified-green.webp` |

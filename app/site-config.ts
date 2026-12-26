@@ -18,10 +18,10 @@ export const siteConfig = {
   city: process.env.NEXT_PUBLIC_CITY ?? "Islamabad and Rawalpindi",
   // the CRM login page
   // the CRM sign-up page, where "Get started" leads
-  signUpHref: process.env.NEXT_PUBLIC_SIGN_UP_URL ?? "https://app.endpointleads.com/signup",
+  signUpHref: process.env.NEXT_PUBLIC_SIGN_UP_URL ?? "https://beta.endpointleads.com/signup",
   signInHref:
     process.env.NEXT_PUBLIC_SIGN_IN_URL ??
-    "https://app.endpointleads.com/login",
+    "https://beta.endpointleads.com/login?returnurl=%2Fapprovals",
 };
 
 /** A wa.me link that opens WhatsApp with the message already typed. */
