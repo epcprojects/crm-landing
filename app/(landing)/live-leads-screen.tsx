@@ -39,6 +39,7 @@ function LeadPill({ status }: { status: StatusKey }) {
 }
 import WhatsappIcon from "../components/whatsapp-icon";
 import { DemoCursor, TimedToasts, TouchDot, fingertip, pointOn, prefersStill, useOnScreen, useSmallScreen, wait, type DemoToast, type Point, type Touch } from "./live-demo";
+import { useMascotChat } from "../components/crm/mascot-chat";
 
 const leadStats: [StatusKey, number][] = [
   ["new", 36],
@@ -93,6 +94,8 @@ const ghostBtn = "inline-flex h-7 items-center gap-1.5 rounded-lg border bg-whit
 const cols =
   "grid grid-cols-[minmax(0,1fr)_112px] items-center gap-3 sm:grid-cols-[64px_minmax(0,1.5fr)_minmax(0,1.3fr)_112px] lg:grid-cols-[64px_minmax(0,1.4fr)_minmax(0,1.3fr)_minmax(0,1.15fr)_minmax(0,1.1fr)_112px]";
 
+const ASK = { ask: "Which leads need a follow-up today?", reply: "4 leads need a follow-up today. Hina Raza asked for a call at 4 pm.", action: "Open leads" };
+
 export default function LiveLeadsScreen({ active }: { active: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const onScreen = useOnScreen(root);
@@ -108,6 +111,8 @@ export default function LiveLeadsScreen({ active }: { active: boolean }) {
   const [touch, setTouch] = useState<Touch | null>(null);
   // on phones a fingertip taps the buttons instead of an arrow clicking them
   const small = useSmallScreen();
+  // the AI Mascot in the corner: once a round, the pointer opens it and asks a question
+  const chat = useMascotChat(ASK);
 
   const searchRef = useRef<HTMLSpanElement>(null);
   const filterRef = useRef<HTMLSpanElement>(null);
@@ -188,11 +193,16 @@ export default function LiveLeadsScreen({ active }: { active: boolean }) {
         await click();
         setTab("Overview");
         await wait(900);
+
+        // 4. ask the AI Mascot a question
+        await chat.play({ go, click }, () => !stop);
+        await wait(900);
       }
     })();
 
     return () => {
       stop = true;
+      chat.reset();
       setQuery("");
       setStage(null);
       setMenu(false);
@@ -201,7 +211,7 @@ export default function LiveLeadsScreen({ active }: { active: boolean }) {
       setAt(null);
       setTouch(null);
     };
-  }, [running, small]);
+  }, [running, small, chat.play]);
 
   const rows = leads.filter(
     (l) => (!query || l.contact.toLowerCase().includes(query.toLowerCase())) && (!stage || l.status === stage),
@@ -343,6 +353,8 @@ export default function LiveLeadsScreen({ active }: { active: boolean }) {
         ))}
       </div>
 
+      {chat.overlay}
+
       {/* the cursor, and notifications that arrive on their own */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-30">
         <DemoCursor at={at} clicks={clicks} />
@@ -352,7 +364,7 @@ export default function LiveLeadsScreen({ active }: { active: boolean }) {
         running={running}
         items={toasts}
         max={2}
-        className="bottom-2 right-2 max-sm:origin-bottom-right max-sm:scale-[0.8] max-sm:[&>*:nth-last-child(n+2)]:hidden"
+        className="bottom-2 left-2 !items-start max-sm:origin-bottom-left max-sm:scale-[0.8] max-sm:[&>*:nth-last-child(n+2)]:hidden"
       />
     </div>
   );

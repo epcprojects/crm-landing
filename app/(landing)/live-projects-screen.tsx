@@ -11,6 +11,8 @@ import { useEffect, useRef, useState } from "react";
 import { Plus } from "@phosphor-icons/react/dist/ssr";
 import { ProjectAvatar, STAGE, StagePill, type StageKey as StatusKey } from "../components/crm/crm-ui";
 import { prefersStill, useHand, useOnScreen, wait } from "./live-demo";
+import { useMascotChat } from "../components/crm/mascot-chat";
+
 import { DemoSelect, SearchBox } from "./live-screen-parts";
 
 type Kind = "All Types" | "Sales" | "Services" | "Events";
@@ -27,10 +29,14 @@ const projects: { name: string; type: Kind; total: number; breakdown: [StatusKey
 const projectColor: Record<string, string> = { "Fitness Club (Memberships)": "#0BA5EC", "Auto Showroom (Sales)": "#6719FC", "City Clinic": "#17B26A", "Glow Salon": "#F79009", "Corporate Training": "#875BF7" };
 const cols = "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 @min-[700px]/proj:grid-cols-[minmax(0,1.1fr)_80px_minmax(0,2.6fr)]";
 
+const ASK = { ask: "Which project has the most new leads?", reply: "Fitness Club, with 7 new leads this week and 23 being contacted.", action: "Open project" };
+
 export default function LiveProjectsScreen() {
   const root = useRef<HTMLDivElement>(null);
   const running = useOnScreen(root);
   const { make, reset, layer } = useHand();
+  // the AI Mascot in the corner: once a round, the pointer opens it and asks a question
+  const chat = useMascotChat(ASK);
 
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<Kind>("All Types");
@@ -99,6 +105,10 @@ export default function LiveProjectsScreen() {
         await hand.click();
         setLit(null);
         await wait(900);
+
+        // 4. ask the AI Mascot a question
+        await chat.play(hand, () => !stop);
+        await wait(900);
       }
     })();
 
@@ -110,8 +120,9 @@ export default function LiveProjectsScreen() {
       setHover(null);
       setLit(null);
       reset();
+      chat.reset();
     };
-  }, [running, make, reset]);
+  }, [running, make, reset, chat.play, chat.reset]);
 
   const rows = projects.filter((p) => (!query || p.name.toLowerCase().includes(query.toLowerCase())) && (kind === "All Types" || p.type === kind));
   // every project keeps its row; the hidden ones stay below as blank space
@@ -196,6 +207,7 @@ export default function LiveProjectsScreen() {
       </div>
 
       {/* the arrow on computers, the fingertip on phones */}
+      {chat.overlay}
       {layer}
     </div>
   );

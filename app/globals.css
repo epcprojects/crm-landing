@@ -1747,3 +1747,14 @@ button.bg-brand:not([aria-pressed]):not([role="tab"]):not([aria-label="Send"]):h
     transform: none;
   }
 }
+
+/* The AI Companion's thought cloud and its glow, as in the CRM (components/buddy/Mascot.tsx). */
+.buddy-cloud {
+  border: 1px solid #e5e7eb;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px -2px rgba(16, 24, 40, 0.12);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .buddy-glow { animation: buddy-glow 1.1s ease-in-out infinite; }
+}
+@keyframes buddy-glow { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }

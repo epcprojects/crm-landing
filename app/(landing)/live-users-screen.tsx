@@ -11,6 +11,8 @@ import { useEffect, useRef, useState } from "react";
 import { ChatCircleDots, DotsThreeVertical, EnvelopeSimple, FunnelSimple, PaperPlaneTilt, Plus, TreeStructure, UsersThree } from "@phosphor-icons/react/dist/ssr";
 import { Badge, InitialsAvatar } from "../components/crm/crm-ui";
 import { prefersStill, useHand, useOnScreen, wait } from "./live-demo";
+import { useMascotChat } from "../components/crm/mascot-chat";
+
 import { DemoSelect, SearchBox } from "./live-screen-parts";
 
 type Role = "All Roles" | "Agents" | "Viewer";
@@ -29,10 +31,14 @@ const cols =
   "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 @min-[480px]/org:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_auto] @min-[560px]/org:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_auto] @min-[760px]/org:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]";
 const newEmail = "bilal.ahmed@example.com";
 
+const ASK = { ask: "Who replied fastest today?", reply: "Ali Raza, in 4 minutes on average. Maha Khan is next with 6 minutes.", action: "View team" };
+
 export default function LiveUsersScreen() {
   const root = useRef<HTMLDivElement>(null);
   const running = useOnScreen(root);
   const { make, reset, layer } = useHand();
+  // the AI Mascot in the corner: once a round, the pointer opens it and asks a question
+  const chat = useMascotChat(ASK);
 
   const [query, setQuery] = useState("");
   const [role, setRole] = useState<Role>("All Roles");
@@ -119,6 +125,10 @@ export default function LiveUsersScreen() {
         setEmail("");
         setPending(2);
         await wait(2600);
+
+        // 4. ask the AI Mascot a question
+        await chat.play(hand, () => !stop);
+        await wait(900);
       }
     })();
 
@@ -132,8 +142,9 @@ export default function LiveUsersScreen() {
       setEmail("");
       setPending(1);
       reset();
+      chat.reset();
     };
-  }, [running, make, reset]);
+  }, [running, make, reset, chat.play, chat.reset]);
 
   const rows = users.filter((u) => (!query || u.name.toLowerCase().includes(query.toLowerCase())) && (role === "All Roles" || u.role === role));
   // every user keeps a row; the hidden ones stay below as blank space
@@ -246,6 +257,7 @@ export default function LiveUsersScreen() {
       </div>
 
       {/* the arrow on computers, the fingertip on phones */}
+      {chat.overlay}
       {layer}
     </div>
   );

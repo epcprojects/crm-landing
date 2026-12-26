@@ -44,7 +44,8 @@ export default function ShowcaseDraft() {
             {/* the new dashboard, the AI at work on it; drawn smaller so the whole screen fits the card */}
             <div className="max-h-[300px] overflow-hidden rounded-t-[15px] border border-b-0 border-black/[0.05] sm:max-h-[400px] sm:rounded-t-[20px]">
               <div className="[zoom:0.72]">
-                <CrmDashboard />
+                {/* only the data and its animation here: the mascot's corner is below the window, so it is left out */}
+                <CrmDashboard mascot={false} />
               </div>
             </div>
           </div>

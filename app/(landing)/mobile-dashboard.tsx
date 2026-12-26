@@ -33,6 +33,7 @@ import { type StatusKey } from "../components/dashboard-parts";
 import { LEAD_STAGE, LeadPill } from "../components/crm/crm-ui";
 import WhatsappIcon from "../components/whatsapp-icon";
 import { TimedToasts, TouchDot, fingertip, prefersStill, useOnScreen, wait, type DemoToast, type Touch } from "./live-demo";
+import { useMascotChat } from "../components/crm/mascot-chat";
 
 // short labels so they fit two to a row on a phone
 const stats: [StatusKey, number, string][] = [
@@ -88,6 +89,8 @@ export default function MobileDashboard({ active = true }: { active?: boolean })
   const [sheet, setSheet] = useState(false);
   const [picked, setPicked] = useState<StatusKey | null>(null);
   const [touch, setTouch] = useState<Touch | null>(null);
+  // the AI Mascot above the tab bar: once a round, the fingertip opens it and asks a question
+  const chat = useMascotChat({ ask: "Any new leads?", reply: "Yes, 3 new leads from WhatsApp in the last hour.", action: "Open leads" }, { compact: true });
 
   // the script: swipe through the list, search, filter, and start again
   useEffect(() => {
@@ -139,11 +142,26 @@ export default function MobileDashboard({ active = true }: { active?: boolean })
         if (stop) return;
         setStage(null);
         await wait(1200);
+
+        // 4. ask the AI Mascot a question
+        let target: HTMLElement | null = null;
+        await chat.play(
+          {
+            go: async (el) => {
+              target = el ?? null;
+              await wait(350);
+            },
+            click: () => finger.tap(target),
+          },
+          () => !stop,
+        );
+        await wait(900);
       }
     })();
 
     return () => {
       stop = true;
+      chat.reset();
       setTouch(null);
       setQuery("");
       setSearching(false);
@@ -152,7 +170,7 @@ export default function MobileDashboard({ active = true }: { active?: boolean })
       setPicked(null);
       sc.scrollTo({ top: 0 });
     };
-  }, [running]);
+  }, [running, chat.play, chat.reset]);
 
   const shown = leads.filter((l) => (!query || l.contact.toLowerCase().includes(query.toLowerCase())) && (!stage || l.status === stage));
 
@@ -368,6 +386,8 @@ export default function MobileDashboard({ active = true }: { active?: boolean })
 
             {/* notifications drop in from the top, one at a time, like on a phone */}
             <TimedToasts running={running} items={toasts} compact max={1} every={4200} className="left-1/2 top-[50px] -translate-x-1/2" />
+
+            {chat.overlay}
 
             {/* the fingertip */}
             <TouchDot t={touch} />

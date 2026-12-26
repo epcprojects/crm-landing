@@ -382,7 +382,7 @@ export default function OptionTwoPage() {
             title="Manage all your projects and see every status update in One click"
             line={<><strong className="font-semibold text-[#111113]">Every lead in one place</strong>, with its project, contact, team member and status on one dashboard. Call or WhatsApp a client straight from their file, and see what is late before they notice.</>}
             panel="radial-gradient(80% 70% at 100% 0%,#ffd9c7 0%,rgba(255,217,199,0) 60%),linear-gradient(180deg,#e3dbfb 0%,#efeafd 55%,#fbe9e2 100%)"
-            floats={<PanelToasts items={projectToasts} className="bottom-4 right-4 sm:bottom-6 sm:right-6" />}
+            floats={<PanelToasts items={projectToasts} className="bottom-4 left-4 !items-start sm:bottom-6 sm:left-6" />}
             tags={[
               { icon: "/option-2/tag-leads.webp", label: "Leads" },
               { icon: "/option-2/tag-contacts.webp", label: "Contacts" },
@@ -402,7 +402,7 @@ export default function OptionTwoPage() {
             line={<><strong className="font-semibold text-[#111113]">Add your team</strong>, give each a role and choose which projects they work on. Each person sees only what you give them, and you see everyone.</>}
             panel="linear-gradient(180deg,#f7efe6 0%,#f3f0eb 55%,#e6eedf 100%)"
             flip
-            floats={<PanelToasts items={userToasts} className="bottom-4 right-4 sm:bottom-6 sm:right-6" />}
+            floats={<PanelToasts items={userToasts} className="bottom-4 left-4 !items-start sm:bottom-6 sm:left-6" />}
             tags={[
               { icon: "/option-2/tag-invites.webp", label: "Invitations" },
               { icon: "/option-2/tag-roles.webp", label: "Roles" },

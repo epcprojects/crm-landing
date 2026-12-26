@@ -6,7 +6,7 @@
 // screen it plays out the AI at work: a buyer messages, the AI sorts them, a lead is qualified, the mascot says so,
 // and the view moves on to the next source and platform. Every name and number is sample data.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CaretDown,
   ChatCircleDots,
@@ -24,7 +24,8 @@ import {
   XCircle,
   CalendarBlank,
 } from "@phosphor-icons/react/dist/ssr";
-import { useOnScreen } from "../../(landing)/live-demo";
+import { prefersStill, useHand, useOnScreen, wait } from "../../(landing)/live-demo";
+import { useMascotChat } from "./mascot-chat";
 import {
   AgentTabs,
   AiLeadsBadge,
@@ -32,7 +33,6 @@ import {
   CountTile,
   CrmFrame,
   HeroBox,
-  MascotButton,
   PLATFORMS,
   PlatformIcon,
   ProjectAvatar,
@@ -300,13 +300,40 @@ function ProjectsPanel({ bump }: { bump: number }) {
   );
 }
 
-export default function CrmDashboard() {
+export default function CrmDashboard({ frameClass = "", mascotRight, mascot = true }: { frameClass?: string; mascotRight?: string; mascot?: boolean } = {}) {
   const root = useRef<HTMLDivElement>(null);
   const on = useOnScreen(root);
   const [platform, setPlatform] = useState<Platform>("fb");
   const [picked, setSource] = useState<Source>("comments");
   const [extra, setExtra] = useState<Counts>({ rec: 0, pot: 0, r: 0, d: 0, q: 0 });
   const [bubble, setBubble] = useState<{ title: string; text: string; action?: string } | null>(null);
+
+  // the AI Mascot in the corner: every round, the pointer opens it, asks a question and closes it again
+  const screen = useRef<HTMLDivElement>(null);
+  const { make, reset, layer } = useHand();
+  const chat = useMascotChat(
+    { ask: "How many leads came in today?", reply: "12 new leads today. 5 are already qualified and 3 are waiting for a reply.", action: "Show me" },
+    { bubble, right: mascotRight },
+  );
+  useEffect(() => {
+    const box = screen.current;
+    if (!box || !on || !mascot || prefersStill()) return;
+    let stop = false;
+    const hand = make(box, () => !stop);
+    (async () => {
+      hand.start();
+      await wait(5200);
+      while (!stop) {
+        await chat.play(hand, () => !stop);
+        await wait(9000);
+      }
+    })();
+    return () => {
+      stop = true;
+      reset();
+      chat.reset();
+    };
+  }, [on, mascot, make, reset, chat.play, chat.reset]);
 
   // the story, step by step: a message comes in, the AI sorts it, a lead is qualified, then the view moves on
   useLoop(on, [
@@ -339,6 +366,7 @@ export default function CrmDashboard() {
   return (
     <div ref={root} className="min-w-0">
       <CrmFrame
+        className={frameClass}
         active="Dashboard"
         icon={<House size={20} weight="duotone" />}
         title={
@@ -346,9 +374,8 @@ export default function CrmDashboard() {
             Good Day, Ali <span aria-hidden="true">{"\u{1F44B}"}</span>
           </>
         }
-        overlay={<MascotButton bubble={bubble} count={bubble ? 3 : 2} />}
       >
-        <div className="@container/dash flex min-w-0">
+        <div ref={screen} className="@container/dash relative flex min-h-0 min-w-0 flex-1 overflow-hidden">
           <div className="flex min-w-0 flex-1 flex-col gap-3 p-3">
             <HeroBox>
               <div className="flex flex-wrap items-center justify-between gap-2 p-3">
@@ -401,6 +428,8 @@ export default function CrmDashboard() {
             </div>
           </div>
           <ProjectsPanel bump={extra.q} />
+          {mascot ? chat.overlay : null}
+          {mascot ? layer : null}
         </div>
       </CrmFrame>
     </div>
