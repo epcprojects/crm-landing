@@ -112,7 +112,7 @@ const tiles: {
   kind: string;
   area: string;
   chip: { icon: ReactNode; tone: string; title: string; line: string };
-  /** put the card at the bottom right, where it covers no face */
+  /** put the pill at the top right instead of the top left */
   chipRight?: boolean;
   /** where the photo is anchored when it fills its tile, so no head is cut off */
   focus?: string;
@@ -156,6 +156,7 @@ const tiles: {
     alt: "A salon owner at her reception checking bookings on a tablet",
     caption: "A salon fills its week",
     kind: "Salons",
+    chipRight: true,
     focus: "object-[70%_top]",
     area: "col-span-2 lg:col-start-3 lg:row-start-2",
     chip: { icon: <Buildings weight="fill" className="size-4" />, tone: "#17B26A", title: "18 bookings", line: "This week" },
@@ -180,7 +181,7 @@ export function PeopleBento() {
           {tiles.map((t, i) => (
             <figure key={t.src} className={`group relative overflow-hidden rounded-[22px] bg-gray-100 sm:rounded-[26px] ${t.area}`}>
               <Image src={t.src} alt={t.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] ${t.focus ?? ""}`} />
-              <Pill i={i} className={t.chipRight ? "bottom-3 right-3 sm:bottom-4 sm:right-4" : "left-3 top-3 sm:left-4 sm:top-4"} icon={t.chip.icon} tone={t.chip.tone} title={t.chip.title} />
+              <Pill i={i} className={t.chipRight ? "right-3 top-3 sm:right-4 sm:top-4" : "left-3 top-3 sm:left-4 sm:top-4"} icon={t.chip.icon} tone={t.chip.tone} title={t.chip.title} />
               {/* the kind of business, as one short frosted label at the foot of the photo */}
               <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(180deg,transparent,rgba(17,17,19,0.35))]" />
               <figcaption className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4">
