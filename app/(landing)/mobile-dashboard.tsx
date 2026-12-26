@@ -15,19 +15,22 @@ import {
   CellSignalFull,
   ChatCircleDots,
   CheckCircle,
+  DotsThree,
   Funnel,
   House,
-  List,
   MagnifyingGlass,
   Phone,
   Plus,
+  Robot,
+  ShareNetwork,
   SlidersHorizontal,
-  SquaresFour,
-  Users,
+  User,
+  UsersThree,
   WifiHigh,
   X,
 } from "@phosphor-icons/react/dist/ssr";
-import { StatusPill, statuses, type StatusKey } from "../components/dashboard-parts";
+import { type StatusKey } from "../components/dashboard-parts";
+import { LEAD_STAGE, LeadPill } from "../components/crm/crm-ui";
 import WhatsappIcon from "../components/whatsapp-icon";
 import { TimedToasts, TouchDot, fingertip, prefersStill, useOnScreen, wait, type DemoToast, type Touch } from "./live-demo";
 
@@ -43,12 +46,12 @@ const stats: [StatusKey, number, string][] = [
 
 type Lead = { title: string; project: string; contact: string; agent: string; status: StatusKey; short?: string };
 const leads: Lead[] = [
-  { title: "10 marla plot, G block", project: "Bahria Town (Plots)", contact: "Usman Tariq", agent: "AR", status: "new" },
-  { title: "Shop for rent, F-10", project: "City Rentals", contact: "Sara Khan", agent: "MK", status: "new" },
-  { title: "2 bed apartment on loan", project: "Tower B (Sales)", contact: "Bilal Ahmed", agent: "ZA", status: "contacted" },
-  { title: "Studio apartment for rent", project: "City Rentals", contact: "Hina Raza", agent: "HS", status: "visit", short: "Visit Scheduled" },
-  { title: "Corner shop, Phase 7", project: "Phase 7 Shops", contact: "Ayesha Malik", agent: "AR", status: "quote", short: "Quotation Sent" },
-  { title: "1 kanal house, Sector E", project: "Bahria Town (Plots)", contact: "Faisal Iqbal", agent: "MK", status: "visit", short: "Visit Scheduled" },
+  { title: "3-month gym plan", project: "Fitness Club (Memberships)", contact: "Usman Tariq", agent: "AR", status: "new" },
+  { title: "Skin treatment, 6 sessions", project: "City Clinic", contact: "Sara Khan", agent: "MK", status: "new" },
+  { title: "Sedan on easy instalments", project: "Auto Showroom (Sales)", contact: "Bilal Ahmed", agent: "ZA", status: "contacted" },
+  { title: "Dental check-up", project: "City Clinic", contact: "Hina Raza", agent: "HS", status: "visit", short: "Visit Scheduled" },
+  { title: "Bridal makeup package", project: "Glow Salon", contact: "Ayesha Malik", agent: "AR", status: "quote", short: "Quotation Sent" },
+  { title: "Family gym plan", project: "Fitness Club (Memberships)", contact: "Faisal Iqbal", agent: "MK", status: "visit", short: "Visit Scheduled" },
 ];
 
 // the stages in the filter sheet
@@ -61,17 +64,11 @@ const sheetOptions: [StatusKey, string][] = [
 
 const toasts: DemoToast[] = [
   { icon: <WhatsappIcon className="size-3.5" />, tone: "#12b76a", title: "New enquiry", line: "Usman Tariq · just now" },
-  { icon: <ChatCircleDots weight="fill" className="size-3.5" />, tone: "#2e90fa", title: "Client replied", line: "Sara Khan · Shop for rent" },
-  { icon: <CalendarCheck weight="fill" className="size-3.5" />, tone: "#7a5af8", title: "Site visit booked", line: "Bilal Ahmed · Sun, 11 am" },
+  { icon: <ChatCircleDots weight="fill" className="size-3.5" />, tone: "#2e90fa", title: "Client replied", line: "Sara Khan · skin treatment" },
+  { icon: <CalendarCheck weight="fill" className="size-3.5" />, tone: "#7a5af8", title: "Appointment booked", line: "Bilal Ahmed · Sun, 11 am" },
   { icon: <CheckCircle weight="fill" className="size-3.5" />, tone: "#f79009", title: "Follow-up done", line: "Hina Raza · on time" },
 ];
 
-const tabs = [
-  { label: "Home", icon: House, on: true },
-  { label: "Leads", icon: Funnel },
-  { label: "Projects", icon: SquaresFour },
-  { label: "Users", icon: Users },
-];
 
 export default function MobileDashboard({ active = true }: { active?: boolean }) {
   const screen = useRef<HTMLDivElement>(null);
@@ -182,51 +179,63 @@ export default function MobileDashboard({ active = true }: { active?: boolean })
               </span>
             </div>
 
-            {/* app bar */}
-            <div className="flex flex-none items-center justify-between bg-white px-4 pb-2.5 pt-1">
-              <List className="size-5 text-[#344054]" />
-              <span className="grid size-8 place-items-center rounded-full bg-white shadow-[0_0_0_1px_rgba(16,24,40,0.08)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/option-2/endpoint-mark.svg" alt="Endpoint Leads" className="size-5" />
-              </span>
-              <span className="relative">
-                <Bell className="size-5 text-[#344054]" />
-                <span className="absolute -right-2 -top-1.5 rounded-full bg-[#f04438] px-1 text-[7px] font-semibold leading-[12px] text-white">99+</span>
+            {/* the app's phone header: the word mark, then the plan, call, bell and profile buttons */}
+            <div className="flex flex-none items-center justify-between bg-white px-3.5 pb-2.5 pt-1">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/option-2/endpoint-leads-purple.svg" alt="Endpoint Leads" className="-my-1.5 h-9 w-auto" />
+              <span className="flex items-center gap-1.5">
+                <span className="grid size-7 place-items-center rounded-full border border-gray-200 bg-linear-to-r from-violet-50 to-white">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/crm/plan-diamond.webp" alt="" className="size-4 object-contain" />
+                </span>
+                <span className="grid size-7 place-items-center rounded-full border border-green-200 bg-green-50 text-green-600">
+                  <Phone weight="duotone" className="size-3.5" />
+                </span>
+                <span className="relative grid size-7 place-items-center rounded-full bg-gray-100 text-gray-600">
+                  <Bell className="size-3.5" />
+                  <span className="absolute right-0 top-0 size-2 rounded-full bg-red-500 ring-2 ring-white" />
+                </span>
+                <span className="grid size-7 place-items-center rounded-full bg-teal-100 text-teal-700">
+                  <User weight="bold" className="size-3.5" />
+                </span>
               </span>
             </div>
 
             {/* the scrolling page */}
             <div ref={scroller} className="no-scrollbar flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden p-2.5">
-              {/* greeting banner with the counts */}
-              <div className="flex flex-none flex-col gap-2 rounded-2xl bg-[linear-gradient(110deg,#ede9fe_0%,#e3dbff_45%,#d3c6ff_100%)] p-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="text-[14px] font-semibold leading-tight">Good Day, Super admin ☀️</p>
-                    <p className="text-[10px] text-[#475467]">Your leads at a glance</p>
-                  </div>
-                  <span className="inline-flex h-6 flex-none items-center gap-0.5 rounded-full bg-brand px-2 text-[10px] font-medium text-white">
-                    <Plus weight="bold" className="size-2.5" /> Lead
+              {/* the greeting, then the violet hero: the Human Agents tab and the leads by stage, as sideways bars */}
+              <p className="flex flex-none items-center gap-2 px-0.5 text-[15px] text-gray-900">
+                <span className="grid size-7 place-items-center rounded-full bg-[#F3EDFF] text-[#6719FC]">
+                  <House weight="duotone" className="size-3.5" />
+                </span>
+                Good Day, Ali <span aria-hidden="true">{"\u{1F44B}"}</span>
+              </p>
+              <div className="relative isolate flex flex-none flex-col gap-2 overflow-hidden rounded-2xl bg-violet-100 p-2 before:absolute before:inset-0 before:-z-10 before:bg-black/[0.06] after:absolute after:-inset-6 after:-z-20 after:bg-[url('/crm/DashboardHeroBgV2.webp')] after:bg-cover after:bg-center after:blur-md">
+                <span className="flex gap-1 rounded-xl border border-gray-200 bg-gray-100 p-1">
+                  <span className="flex h-7 flex-1 items-center justify-center gap-1 rounded-lg text-[10.5px] font-medium text-gray-500">
+                    <Robot className="size-3" /> AI Agent <span className="rounded bg-white px-1 text-[9px] font-semibold text-gray-600 shadow-sm">3</span>
                   </span>
-                </div>
-                <div className="grid grid-cols-2 gap-1.5">
+                  <span className="flex h-7 flex-1 items-center justify-center gap-1 rounded-lg bg-white text-[10.5px] font-semibold text-gray-950 shadow-[0_1px_2px_rgba(16,24,40,0.08)]">
+                    <UsersThree weight="fill" className="size-3 text-[#6719FC]" /> Human Agents <span className="rounded bg-violet-100 px-1 text-[9px] font-semibold text-[#6719FC]">24</span>
+                  </span>
+                </span>
+                <ul className="flex flex-col rounded-xl border border-white/70 bg-white/90 px-1 py-1">
                   {stats.map(([status, count, label]) => {
-                    const st = statuses[status];
-                    const Icon = st.icon;
+                    const color = LEAD_STAGE[status].color;
+                    const share = Math.max(6, (count / 368) * 100);
                     return (
-                      <div
-                        key={status}
-                        className={`relative flex min-w-0 items-center gap-1.5 rounded-lg border border-white/60 bg-white/90 py-1.5 pl-2.5 pr-2 text-[10px] text-[#344054] shadow-[0_1px_2px_rgba(16,24,40,0.05)] transition-opacity duration-300 ${
-                          stage && stage !== status ? "opacity-45" : ""
-                        }`}
-                      >
-                        <span className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-r-sm" style={{ backgroundColor: st.color }} />
-                        <Icon className="size-3 flex-none" style={{ color: st.color }} />
-                        <span className="min-w-0 flex-1 truncate">{label}</span>
-                        <span className="text-[11px] font-bold text-[#101828]">{count}</span>
-                      </div>
+                      <li key={status} className={`flex items-center gap-2 rounded-lg px-1.5 py-1 transition-opacity duration-300 ${stage && stage !== status ? "opacity-40" : ""}`}>
+                        <span className="flex min-w-0 flex-1 flex-col gap-1">
+                          <span className="truncate text-[10.5px] font-semibold text-gray-800">{label}</span>
+                          <span className="h-1.5 w-full overflow-hidden rounded-full bg-gray-200">
+                            <span className="block h-full rounded-full" style={{ width: `${share}%`, backgroundColor: color }} />
+                          </span>
+                        </span>
+                        <span className="min-w-7 rounded-full bg-gray-900 px-1.5 py-0.5 text-center text-[9.5px] font-bold leading-none text-white">{count}</span>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               </div>
 
               {/* recent leads, with search and filter */}
@@ -283,7 +292,7 @@ export default function MobileDashboard({ active = true }: { active?: boolean })
                         <p className="truncate text-[11px] font-semibold">{l.title}</p>
                         <p className="truncate text-[9.5px] text-[#667085]">{l.project}</p>
                       </div>
-                      <StatusPill status={l.status} short={l.short} />
+                      <LeadPill status={l.status} label={l.short} />
                     </div>
                     <div className="flex items-center justify-between text-[10px] text-[#475467]">
                       <span className="flex items-center gap-1.5">
@@ -300,20 +309,33 @@ export default function MobileDashboard({ active = true }: { active?: boolean })
               </ul>
             </div>
 
-            {/* bottom tab bar and home bar */}
-            <div className="relative z-10 flex-none border-t border-[#eaecf0] bg-white px-3 pt-1.5">
-              <div className="flex justify-between">
-                {tabs.map((t) => {
-                  const Icon = t.icon;
-                  return (
-                    <span key={t.label} className={`flex flex-1 flex-col items-center gap-0.5 py-1 text-[9px] ${t.on ? "font-semibold text-brand" : "text-[#667085]"}`}>
-                      <Icon weight={t.on ? "fill" : "regular"} className="size-[18px]" />
+            {/* the app's phone bar: Dashboard, Leads, the round add button, Social Media and More */}
+            <div className="relative z-10 flex-none border-t border-gray-200 bg-white px-2 pt-1">
+              <div className="grid grid-cols-5 items-center">
+                {[
+                  { label: "Dashboard", Icon: House, on: true },
+                  { label: "Leads", Icon: Funnel, badge: 9 },
+                  null,
+                  { label: "Social Media", Icon: ShareNetwork },
+                  { label: "More", Icon: DotsThree, dot: true },
+                ].map((t, i) =>
+                  t ? (
+                    <span key={t.label} className={`relative flex flex-col items-center gap-0.5 py-1 text-[9px] ${t.on ? "font-semibold text-[#673DE6]" : "text-gray-700"}`}>
+                      <span className="relative">
+                        <t.Icon weight={t.on ? "fill" : "regular"} className="size-[18px]" />
+                        {t.badge ? <span className="absolute -right-2 -top-1.5 rounded-full bg-red-500 px-1 text-[7.5px] font-semibold leading-[12px] text-white">{t.badge}</span> : null}
+                        {t.dot ? <span className="absolute -right-0.5 top-0 size-1.5 rounded-full bg-red-500" /> : null}
+                      </span>
                       {t.label}
                     </span>
-                  );
-                })}
+                  ) : (
+                    <span key={i} className="fab-orbit -mt-5 grid size-11 place-items-center justify-self-center rounded-full border-[3px] border-white">
+                      <Plus weight="bold" className="size-5" />
+                    </span>
+                  ),
+                )}
               </div>
-              <div className="flex h-5 items-center justify-center">
+              <div className="flex h-4 items-center justify-center">
                 <span className="h-1 w-24 rounded-full bg-[#101828]" />
               </div>
             </div>
@@ -336,7 +358,7 @@ export default function MobileDashboard({ active = true }: { active?: boolean })
                   }}
                   className={`flex items-center justify-between rounded-xl px-2 py-2 transition-colors ${picked === k ? "bg-[#f4f3ff]" : ""}`}
                 >
-                  <StatusPill status={k} short={label} />
+                  <LeadPill status={k} label={label} />
                   <span className={`grid size-4 place-items-center rounded-full border-2 ${picked === k ? "border-[#7a5af8]" : "border-[#d0d5dd]"}`}>
                     {picked === k && <span className="size-1.5 rounded-full bg-[#7a5af8]" />}
                   </span>

@@ -9,7 +9,8 @@
 // zoom, so the text stays crisp while it moves.
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { AppFrame } from "../components/dashboard-screens";
+import { Funnel } from "@phosphor-icons/react/dist/ssr";
+import { CrmFrame } from "../components/crm/crm-ui";
 import MobileDashboard from "./mobile-dashboard";
 import LiveLeadsScreen from "./live-leads-screen";
 
@@ -60,11 +61,10 @@ export default function Devices() {
         <div aria-hidden={view !== 1} className={`flex items-center px-3 pb-6 pt-20 sm:px-8 sm:pb-8 sm:pt-24 ${viewClass} ${viewState(view === 1)}`}>
           <div className="w-full overflow-hidden rounded-[18px] border border-white/70 bg-white/60 p-1.5 shadow-[0_40px_80px_-40px_rgba(30,40,70,0.45)] backdrop-blur sm:rounded-[24px] sm:p-2.5">
             <div className="relative overflow-hidden rounded-[14px] border border-black/[0.05] bg-white sm:rounded-[18px]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <AppFrame active="Dashboard" logo={<img src="/option-2/endpoint-mark.svg" alt="" className="size-7" />}>
+              <CrmFrame active="Leads" title="Leads" icon={<Funnel size={20} weight="duotone" />} className="sm:[zoom:0.8]">
                 {/* someone working on the dashboard; notifications come in on a timer */}
                 <LiveLeadsScreen active={view === 1} />
-              </AppFrame>
+              </CrmFrame>
             </div>
           </div>
         </div>

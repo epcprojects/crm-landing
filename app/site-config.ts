@@ -17,6 +17,8 @@ export const siteConfig = {
   // TODO(owner): the city shown in the announcement bar.
   city: process.env.NEXT_PUBLIC_CITY ?? "Islamabad and Rawalpindi",
   // the CRM login page
+  // the CRM sign-up page, where "Get started" leads
+  signUpHref: process.env.NEXT_PUBLIC_SIGN_UP_URL ?? "https://app.endpointleads.com/signup",
   signInHref:
     process.env.NEXT_PUBLIC_SIGN_IN_URL ??
     "https://app.endpointleads.com/login",

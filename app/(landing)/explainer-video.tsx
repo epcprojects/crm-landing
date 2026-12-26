@@ -11,7 +11,7 @@ import { Play, X } from "@phosphor-icons/react/dist/ssr";
 
 const SRC = "/videos/explainer.mp4";
 
-export function ExplainerVideoButton({ full = false }: { full?: boolean }) {
+export function ExplainerVideoButton({ full = false, light = false }: { full?: boolean; /** the white pill beside "Book a free demo" */ light?: boolean }) {
   const [open, setOpen] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -34,9 +34,13 @@ export function ExplainerVideoButton({ full = false }: { full?: boolean }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`group inline-flex h-10 flex-none items-center justify-center gap-2 rounded-full bg-[#111113] pl-1.5 pr-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2a2a2e] ${full ? "w-full" : ""}`}
+        className={
+          light
+            ? "group inline-flex h-11 flex-none items-center gap-2.5 rounded-full bg-white/80 pl-1.5 pr-4 text-[15px] font-medium text-[#111113] shadow-[0_0_0_1px_rgba(17,17,19,0.08)] backdrop-blur transition-colors hover:bg-white"
+            : `group inline-flex h-10 flex-none items-center justify-center gap-2 rounded-full bg-[#111113] pl-1.5 pr-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2a2a2e] ${full ? "w-full" : ""}`
+        }
       >
-        <span className="grid size-7 place-items-center rounded-full bg-white/15 transition-transform duration-300 group-hover:scale-110">
+        <span className={`grid place-items-center rounded-full transition-transform duration-300 group-hover:scale-110 ${light ? "size-8 bg-[#111113] text-white" : "size-7 bg-white/15"}`}>
           <Play weight="fill" className="size-3.5" />
         </span>
         Watch explainer video

@@ -272,7 +272,7 @@ export default function ReachUsForm({
           </fieldset>
 
           <label className="flex flex-col gap-1.5 text-[12.5px] font-medium text-[#3d3d44]">
-            What is your biggest challenge with managing your Real-Estate Business?
+            What is your biggest challenge with managing your business?
             <textarea
               name="challenge"
               rows={3}

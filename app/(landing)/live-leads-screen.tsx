@@ -21,7 +21,22 @@ import {
   Trophy,
   X,
 } from "@phosphor-icons/react/dist/ssr";
-import { Initials, StatCard, StatusPill, type StatusKey } from "../components/dashboard-parts";
+import { type StatusKey } from "../components/dashboard-parts";
+import { InitialsAvatar } from "../components/crm/crm-ui";
+
+// the app's stage colours and names (its default pipeline)
+const tint: Record<StatusKey, string> = { new: "#F04438", contacted: "#F79009", qualified: "#D444F1", visit: "#17B26A", quote: "#875BF7", nego: "#F04438", hold: "#17B26A", token: "#0BA5EC", won: "#17B26A", lost: "#667085" };
+const stageName: Record<StatusKey, string> = { new: "New Lead", contacted: "Contacted", qualified: "Qualified", visit: "Appointment Booked", quote: "Quotation Sent", nego: "Negotiation", hold: "On-Hold", token: "Token Received", won: "Won", lost: "Lost" };
+
+/** A lead's stage as the app tints it: the stage colour for the words, a light wash and a soft border of it. */
+function LeadPill({ status }: { status: StatusKey }) {
+  const c = tint[status];
+  return (
+    <span className="inline-flex items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-[10.5px] font-semibold" style={{ color: c, borderColor: `${c}47`, backgroundColor: `${c}1f` }}>
+      {stageName[status]}
+    </span>
+  );
+}
 import WhatsappIcon from "../components/whatsapp-icon";
 import { DemoCursor, TimedToasts, TouchDot, fingertip, pointOn, prefersStill, useOnScreen, useSmallScreen, wait, type DemoToast, type Point, type Touch } from "./live-demo";
 
@@ -40,24 +55,24 @@ const leadStats: [StatusKey, number][] = [
 
 type Lead = { ref: string; title: string; project: string; contact: string; phone: string; agent: [string, string]; status: StatusKey };
 const leads: Lead[] = [
-  { ref: "EL-1847", title: "10 marla plot, G block", project: "Bahria Town (Plots)", contact: "Usman Tariq", phone: "0300 ••• 4521", agent: ["AR", "Ali Raza"], status: "new" },
-  { ref: "EL-1846", title: "Shop for rent, F-10", project: "City Rentals", contact: "Sara Khan", phone: "0321 ••• 8830", agent: ["MK", "Maha Khan"], status: "new" },
-  { ref: "EL-1845", title: "2 bed apartment on loan", project: "Tower B (Sales)", contact: "Bilal Ahmed", phone: "0333 ••• 1975", agent: ["ZA", "Zoya Ahmed"], status: "contacted" },
-  { ref: "EL-1844", title: "Studio apartment for rent", project: "City Rentals", contact: "Hina Raza", phone: "0345 ••• 6602", agent: ["HS", "Hamza Sheikh"], status: "visit" },
-  { ref: "EL-1843", title: "Corner shop, Phase 7", project: "Phase 7 Shops", contact: "Ayesha Malik", phone: "0312 ••• 2748", agent: ["AR", "Ali Raza"], status: "quote" },
+  { ref: "EL-1847", title: "3-month gym plan", project: "Fitness Club (Memberships)", contact: "Usman Tariq", phone: "0300 ••• 4521", agent: ["AR", "Ali Raza"], status: "new" },
+  { ref: "EL-1846", title: "Skin treatment, 6 sessions", project: "City Clinic", contact: "Sara Khan", phone: "0321 ••• 8830", agent: ["MK", "Maha Khan"], status: "new" },
+  { ref: "EL-1845", title: "Sedan on easy instalments", project: "Auto Showroom (Sales)", contact: "Bilal Ahmed", phone: "0333 ••• 1975", agent: ["ZA", "Zoya Ahmed"], status: "contacted" },
+  { ref: "EL-1844", title: "Dental check-up", project: "City Clinic", contact: "Hina Raza", phone: "0345 ••• 6602", agent: ["HS", "Hamza Sheikh"], status: "visit" },
+  { ref: "EL-1843", title: "Bridal makeup package", project: "Glow Salon", contact: "Ayesha Malik", phone: "0312 ••• 2748", agent: ["AR", "Ali Raza"], status: "quote" },
 ];
 
 // the stages offered in the Filter dropdown
 const filterOptions: StatusKey[] = ["new", "contacted", "visit", "quote"];
 
 const toasts: DemoToast[] = [
-  { icon: <WhatsappIcon className="size-4" />, tone: "#12b76a", title: "New enquiry from WhatsApp", line: "Usman Tariq · 10 marla plot" },
-  { icon: <CalendarCheck weight="fill" className="size-4" />, tone: "#7a5af8", title: "Site visit booked", line: "Hina Raza · Sat, 4:00 pm" },
-  { icon: <PaperPlaneTilt weight="fill" className="size-4" />, tone: "#ee46bc", title: "Quotation opened", line: "Ayesha Malik · Phase 7 shop" },
-  { icon: <Trophy weight="fill" className="size-4" />, tone: "#f79009", title: "Deal closed, well done!", line: "Ali Raza · 2 bed apartment" },
+  { icon: <WhatsappIcon className="size-4" />, tone: "#12b76a", title: "New enquiry from WhatsApp", line: "Usman Tariq · 3-month gym plan" },
+  { icon: <CalendarCheck weight="fill" className="size-4" />, tone: "#7a5af8", title: "Appointment booked", line: "Hina Raza · Sat, 4:00 pm" },
+  { icon: <PaperPlaneTilt weight="fill" className="size-4" />, tone: "#ee46bc", title: "Quotation opened", line: "Ayesha Malik · bridal package" },
+  { icon: <Trophy weight="fill" className="size-4" />, tone: "#f79009", title: "Deal closed, well done!", line: "Ali Raza · sedan" },
 ];
 
-const projectTone: Record<string, string> = { "Bahria Town (Plots)": "#0ba5ec", "Tower B (Sales)": "#12b76a", "City Rentals": "#0ba5ec", "Phase 7 Shops": "#12b76a" };
+const projectTone: Record<string, string> = { "Fitness Club (Memberships)": "#0ba5ec", "Auto Showroom (Sales)": "#12b76a", "City Clinic": "#0ba5ec", "Glow Salon": "#12b76a" };
 const initialsOf = (name: string) =>
   name.replace(/[()]/g, "").split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
@@ -73,7 +88,6 @@ function ProjectPill({ name }: { name: string }) {
   );
 }
 
-const banner = "rounded-2xl bg-[linear-gradient(110deg,#ede9fe_0%,#e3dbff_45%,#d3c6ff_100%)] p-3 sm:p-4";
 const ghostBtn = "inline-flex h-7 items-center gap-1.5 rounded-lg border bg-white px-2.5 text-[11px] font-medium text-[#344054] transition-colors";
 // fixed columns, so every row lines up with the header
 const cols =
@@ -194,46 +208,35 @@ export default function LiveLeadsScreen({ active }: { active: boolean }) {
   );
 
   return (
-    <div ref={root} className="relative flex min-w-0 flex-1 flex-col gap-2">
-      <div className={`${banner} flex flex-col gap-3`}>
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-[17px] font-semibold tracking-[-0.01em] text-[#101828] sm:text-[19px]">
-              Good Day, Super admin <span aria-hidden="true">☀️</span>
-            </p>
-            {/* both lines share one cell, so switching tabs never changes the height */}
-            <p className="grid text-[11px] text-[#475467]">
-              <span className={`[grid-area:1/1] ${tab === "Overview" ? "" : "invisible"}`}>Here’s a quick overview of your leads and projects</span>
-              <span className={`[grid-area:1/1] ${tab === "Analytics" ? "" : "invisible"}`}>Leads this month, by stage and by agent</span>
-            </p>
-          </div>
-          <div className="flex flex-none items-center gap-2">
-            <span className="hidden rounded-lg bg-white/50 p-0.5 text-[11px] font-medium text-[#475467] sm:inline-flex">
-              {(["Overview", "Analytics"] as const).map((t) => (
-                <span
-                  key={t}
-                  ref={t === "Overview" ? overviewRef : analyticsRef}
-                  className={`rounded-md px-2.5 py-1 transition-colors duration-300 ${tab === t ? "bg-white text-[#101828] shadow-[0_1px_2px_rgba(16,24,40,0.1)]" : ""}`}
-                >
-                  {t}
-                </span>
-              ))}
+    <div ref={root} className="@container/leads relative flex min-w-0 flex-1 flex-col gap-2.5 p-2.5">
+      {/* the Leads page's tabs and its count by stage, as the app's coloured strips */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="relative flex gap-1 rounded-xl border border-gray-200 bg-gray-100 p-1">
+          {(["Overview", "Analytics"] as const).map((t) => (
+            <span
+              key={t}
+              ref={t === "Overview" ? overviewRef : analyticsRef}
+              className={`flex h-7 items-center rounded-lg px-3 text-[11.5px] font-medium transition-colors duration-300 ${tab === t ? "bg-white font-semibold text-gray-950 shadow-[0_1px_2px_rgba(16,24,40,0.08)]" : "text-gray-500"}`}
+            >
+              {t}
             </span>
-            <span className="inline-flex h-7 flex-none items-center gap-1 whitespace-nowrap rounded-full bg-brand px-3 text-[11px] font-medium text-white">
-              <Plus weight="bold" className="size-3" /> New Lead
-            </span>
-          </div>
-        </div>
-        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 xl:grid-cols-5">
-          {leadStats.map(([status, count], i) => (
-            <StatCard
-              key={status}
-              status={status}
-              count={count}
-              className={`${i > 3 ? "max-sm:hidden" : ""} ${i > 5 ? "hidden sm:flex" : ""} transition-[opacity,box-shadow] duration-300 ${stage && stage !== status ? "opacity-45" : ""} ${stage === status ? "ring-2 ring-[#7a5af8]/50" : ""}`}
-            />
           ))}
-        </div>
+        </span>
+        <span className="btn-primary inline-flex h-8 flex-none items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-[11.5px] font-semibold">
+          <Plus weight="bold" className="size-3" /> New Lead
+        </span>
+      </div>
+      <div className="grid grid-cols-2 gap-1.5 @min-[520px]/leads:grid-cols-3 @min-[820px]/leads:grid-cols-5">
+        {leadStats.map(([status, count], i) => (
+          <span
+            key={status}
+            className={`flex items-center justify-between gap-2 rounded-lg border border-gray-200 bg-white py-1.5 pl-2.5 pr-2 transition-[opacity,box-shadow] duration-300 ${i > 3 ? "max-sm:hidden" : ""} ${i > 5 ? "hidden @min-[520px]/leads:flex" : ""} ${stage && stage !== status ? "opacity-45" : ""} ${stage === status ? "ring-2 ring-[#6719FC]/40" : ""}`}
+            style={{ borderLeft: `3px solid ${tint[status]}` }}
+          >
+            <span className="truncate text-[10.5px] font-medium text-gray-700">{stageName[status]}</span>
+            <span className="text-[12.5px] font-bold text-gray-900">{count.toLocaleString("en-US")}</span>
+          </span>
+        ))}
       </div>
 
       <div className="relative z-10 flex flex-wrap items-center gap-2 px-1">
@@ -287,7 +290,7 @@ export default function LiveLeadsScreen({ active }: { active: boolean }) {
                   }}
                   className={`flex items-center justify-between rounded-lg px-2 py-1.5 text-[11px] text-[#344054] transition-colors ${hoverOption === s ? "bg-[#f4f3ff] text-[#5925dc]" : ""}`}
                 >
-                  <StatusPill status={s} short={s === "visit" ? "Visit Scheduled" : undefined} />
+                  <LeadPill status={s} />
                   {stage === s && <Check weight="bold" className="size-3" />}
                 </span>
               ))}
@@ -330,11 +333,11 @@ export default function LiveLeadsScreen({ active }: { active: boolean }) {
               </span>
             </span>
             <span className="hidden min-w-0 items-center gap-1.5 lg:flex">
-              <Initials text={l.agent[0]} size="size-6" />
+              <InitialsAvatar name={l.agent[1]} size="size-6" />
               <span className="truncate">{l.agent[1]}</span>
             </span>
             <span className="flex justify-end">
-              <StatusPill status={l.status} short={l.status === "visit" ? "Visit Scheduled" : undefined} />
+              <LeadPill status={l.status} />
             </span>
           </div>
         ))}

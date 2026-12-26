@@ -77,7 +77,7 @@ export function WaitingLeads() {
             <span className="flex items-center gap-1.5 text-[13px] font-semibold text-[#101828]">
               Usman Tariq <WhatsappIcon className="size-3.5" />
             </span>
-            <span className="block truncate text-[12px] text-[#667085]">Is the 10 marla plot still available?</span>
+            <span className="block truncate text-[12px] text-[#667085]">Is the 3-month gym plan still on offer?</span>
           </span>
           <span className="pw-ping grid size-5 flex-none place-items-center rounded-full bg-[#25d366] text-[10px] font-bold text-white">3</span>
         </div>
@@ -176,7 +176,7 @@ export function QuietLead() {
           <div className="flex items-center gap-3">
             <Photo src="zainab" name="Zainab Ali" size={40} />
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[14px] font-semibold text-[#101828]">2 bed apartment on loan</span>
+              <span className="block truncate text-[14px] font-semibold text-[#101828]">Sedan on easy instalments</span>
               <span className="block text-[12px] text-[#667085]">Zainab Ali · Negotiation</span>
             </span>
           </div>

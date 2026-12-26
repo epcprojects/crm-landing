@@ -148,7 +148,7 @@ export default function FloatingDock() {
           onClick={() => openSheet("", "")}
           className="group inline-flex h-11 flex-none items-center gap-2 whitespace-nowrap rounded-2xl bg-[#111113] pl-4 pr-1.5 text-[14px] shadow-[0_10px_20px_-10px_rgba(17,17,19,0.7)] lg:h-[52px] lg:gap-3 lg:pl-5 lg:text-[15.5px] font-medium text-white transition-colors hover:bg-[#2a2a2e]"
         >
-          <span className="hidden lg:inline">Claim my demo</span>
+          <span className="hidden lg:inline">Claim now</span>
           <span className="lg:hidden">Claim</span>
           <span className="grid size-8 place-items-center rounded-xl bg-white/15 lg:size-10 transition-transform group-hover:translate-x-0.5">
             <ArrowRight weight="bold" className="size-3.5" />

@@ -63,7 +63,7 @@ const cards = [
     unit: "apps to install",
     quote: "I update clients from the site visit itself. The same file opens on my phone and on the office laptop.",
     name: "Danish Iqbal",
-    role: "Agent · City Rentals, Lahore",
+    role: "Agent · City Clinic, Lahore",
     image: "/option-2/why-5.webp",
     bg: "#efe6cf",
   },

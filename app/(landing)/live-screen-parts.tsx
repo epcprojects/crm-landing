@@ -13,11 +13,11 @@ export const primaryBtn = "inline-flex h-7 flex-none items-center gap-1 whitespa
 export const th = "text-[9px] font-semibold uppercase tracking-[0.06em] text-[#667085]";
 
 export const projectTone: Record<string, string> = {
-  "Bahria Town (Plots)": "#0ba5ec",
-  "Tower B (Sales)": "#12b76a",
-  "City Rentals": "#0ba5ec",
-  "Phase 7 Shops": "#12b76a",
-  Construction: "#12b76a",
+  "Fitness Club (Memberships)": "#0ba5ec",
+  "Auto Showroom (Sales)": "#12b76a",
+  "City Clinic": "#0ba5ec",
+  "Glow Salon": "#12b76a",
+  "Corporate Training": "#12b76a",
 };
 
 export const initialsOf = (name: string) =>

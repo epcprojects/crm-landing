@@ -13,27 +13,27 @@ import OpenContact from "../components/open-contact";
 const items = [
   {
     q: "What is Endpoint Leads?",
-    a: "Endpoint Leads is a web-based CRM for real estate offices. It keeps leads, client conversations, projects, agent activity and follow-ups together so owners and teams can see what needs attention next.",
+    a: "It is an agentic AI system that helps any business manage its leads, team and projects in one place.",
   },
   {
-    q: "What happens on the demo call?",
-    a: "About 20 minutes. We ask how your office works today, then show you Endpoint Leads with your own team and clients in mind. No pressure and no slides.",
+    q: "What does agentic AI mean?",
+    a: "It means the AI can do tasks for you, such as replying to a customer or adding a lead. It does not only give information.",
   },
   {
-    q: "Can my agents use it on their phones?",
-    a: "Yes. It works in the browser on a phone, so agents can reply and update clients between site visits. There is nothing to install.",
+    q: "Do I need technical knowledge?",
+    a: "No. You can type or speak to the CRM Assistant in simple words.",
   },
   {
-    q: "Do you help move our existing clients in?",
-    a: "Yes. Send us what you have, a spreadsheet or a list, and we help you bring your clients in during setup.",
+    q: "Will the AI replace my team?",
+    a: "No. It handles routine work, so your team has more time for customers and sales.",
   },
   {
-    q: "Can clients see our internal notes?",
-    a: "No. Clients only see their own project. The staff-only chat on each client’s file is for your team.",
+    q: "Do I stay in control?",
+    a: "Yes. You decide who can approve content and tasks, and what happens next.",
   },
   {
-    q: "How much does it cost?",
-    a: "It depends on the size of your team. Book your demo and we will tell you straight away.",
+    q: "Can I use it on my phone?",
+    a: "Yes. You can use the mobile app or your browser.",
   },
 ];
 
@@ -48,10 +48,9 @@ export default function Faq() {
         <div className="flex flex-col items-start gap-3 text-left sm:items-center sm:gap-5 sm:text-center">
           <span className="rounded-full bg-[#f3f4f6] px-3 py-1.5 text-[12.5px] font-medium text-[#111113] sm:text-[13px]">FAQ</span>
           <h2 id="faq-heading" className="text-[1.75rem] sm:text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-balance">
-            Everything you need to know
-            <br className="hidden sm:block" /> before your{" "}
+            Common{" "}
             <span className="relative inline-block">
-              demo
+              questions
               <svg aria-hidden="true" viewBox="0 0 240 20" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-3 left-0 h-[0.3em] w-full">
                 <defs>
                   <linearGradient id="faq-underline" x1="0" x2="1" y1="0" y2="0">
