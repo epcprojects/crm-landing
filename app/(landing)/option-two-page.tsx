@@ -16,6 +16,7 @@ import { officeLogos } from "./office-logos";
 import WhyStackCopy from "./why-stack-copy";
 
 /** The duplicate "Why Endpoint Leads" deck stays hidden until this is true. */
+const SHOW_OLD_BENTO = false;
 const SHOW_WHY_COPY = false;
 import { Option2Footer, Option2Header } from "./chrome";
 import BackToTop from "../components/back-to-top";
@@ -33,6 +34,7 @@ import WhatsappIcon from "../components/whatsapp-icon";
 import { DemoButton } from "./demo-button";
 import Devices from "./devices";
 import { PeopleBento, StoryPhoto } from "../components/crm/people-photos";
+import { PeopleGallery } from "../components/crm/people-gallery";
 import { Industries } from "../components/crm/industries";
 import ShowcaseDraft from "./showcase-draft";
 import Testimonials from "./testimonials";
@@ -477,8 +479,10 @@ export default function OptionTwoPage() {
           {/* the old "why Endpoint Leads" card deck, hidden for now */}
           {SHOW_WHY_COPY && <WhyStackCopy />}
 
-          {/* the people in a sale, as a bento grid of photos */}
-          <PeopleBento />
+          {/* the businesses, as a row of photo cards that open one at a time */}
+          <PeopleGallery />
+          {/* the earlier bento grid of the same photos, kept as it was and hidden; set to true to show it again */}
+          {SHOW_OLD_BENTO && <PeopleBento />}
 
           {/* reviews, laid out like the reference: dark, three columns */}
           <Testimonials />

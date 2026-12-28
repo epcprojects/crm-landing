@@ -1758,3 +1758,16 @@ button.bg-brand:not([aria-pressed]):not([role="tab"]):not([aria-label="Send"]):h
   .buddy-glow { animation: buddy-glow 1.1s ease-in-out infinite; }
 }
 @keyframes buddy-glow { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+/* the business gallery's progress line: this card's share fills from the left while it stays open */
+.gallery-progress {
+  transform-origin: left center;
+  animation: gallery-progress linear forwards;
+}
+@keyframes gallery-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-progress { animation: none; }
+}
