@@ -149,7 +149,7 @@ export function PeopleGallery() {
                 />
 
                 {/* open card: the business at the top left, the message and what happens next at the foot */}
-                <span aria-hidden="true" className={`absolute left-4 top-4 inline-flex items-center rounded-full border border-white/40 bg-white/20 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur-md transition-opacity duration-300 sm:left-5 sm:top-5 sm:text-[14px] ${on ? "opacity-100 delay-300" : "opacity-0"}`}>
+                <span aria-hidden="true" className={`absolute left-4 top-4 inline-flex items-center rounded-full border border-white/25 bg-[#111113]/45 shadow-[0_6px_18px_-8px_rgba(17,17,19,0.6)] px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur-md transition-opacity duration-300 sm:left-5 sm:top-5 sm:text-[14px] ${on ? "opacity-100 delay-300" : "opacity-0"}`}>
                   {c.kind}
                 </span>
                 <span
@@ -170,7 +170,7 @@ export function PeopleGallery() {
                   aria-hidden="true"
                   className={`absolute inset-x-2 bottom-4 flex justify-center transition-opacity max-sm:left-4 max-sm:justify-start sm:bottom-5 ${on ? "opacity-0 duration-100" : "opacity-100 duration-300 delay-200"}`}
                 >
-                  <span className="inline-flex items-center whitespace-nowrap rounded-full border border-white/40 bg-white/20 px-3 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur-md sm:text-[13px]">{c.kind}</span>
+                  <span className="inline-flex items-center whitespace-nowrap rounded-full border border-white/25 bg-[#111113]/45 shadow-[0_6px_18px_-8px_rgba(17,17,19,0.6)] px-3 py-1.5 text-[12.5px] font-semibold text-white backdrop-blur-md sm:text-[13px]">{c.kind}</span>
                 </span>
               </button>
             );
