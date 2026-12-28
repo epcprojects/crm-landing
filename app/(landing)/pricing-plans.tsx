@@ -7,7 +7,9 @@
 // plans sold through the team open the demo form.
 
 import { useState } from "react";
-import { Check, Gift } from "@phosphor-icons/react/dist/ssr";
+import type { ReactNode } from "react";
+import { Check, Gift, Sparkle, UsersThree } from "@phosphor-icons/react/dist/ssr";
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "../components/crm/crm-ui";
 import { DemoButton } from "./demo-button";
 import { siteConfig } from "../site-config";
 
@@ -107,18 +109,42 @@ function count(n: number | null, one: string, many: string) {
   return `${n} ${n === 1 ? one : many}`;
 }
 
-function rows(p: Plan) {
+/** YouTube's red play button, drawn small like the other brand marks. */
+function YouTubeIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#FF0000" />
+      <path d="M10 8.8v6.4l5.6-3.2z" fill="#fff" />
+    </svg>
+  );
+}
+
+type Row = { icon: ReactNode; label: string };
+
+/** A plan's features in groups, as the CRM's plan cards show them: Team, Social media, AI credits and Other features. */
+function groups(p: Plan): { title: string; rows: Row[] }[] {
   const users = p.usersIncluded === null ? `${p.usersFrom} or more users` : `${p.usersFrom} to ${p.usersIncluded} users`;
+  const social: Row[] = [
+    { icon: <WhatsAppIcon size={16} />, label: count(p.whatsappNumbers, "WhatsApp number", "WhatsApp numbers") ?? "" },
+    { icon: <FacebookIcon size={16} />, label: count(p.facebookPages, "Facebook page", "Facebook pages") ?? "" },
+    { icon: <InstagramIcon size={16} />, label: count(p.instagramAccounts, "Instagram account", "Instagram accounts") ?? "" },
+    { icon: <YouTubeIcon size={16} />, label: count(p.youtubeChannels, "YouTube channel", "YouTube channels") ?? "" },
+  ].filter((r) => r.label);
+  const tick = <Check weight="bold" className="size-4 text-[#111113]" />;
+  const other: Row[] = [
+    { icon: tick, label: "Leads and CRM" },
+    { icon: tick, label: "Teams and calling" },
+    ...(p.socialInbox ? [{ icon: tick, label: "Social inbox" }] : []),
+    ...(p.aiLeadCapture ? [{ icon: tick, label: "AI lead capture" }] : []),
+    ...(p.postScheduling ? [{ icon: tick, label: "Post scheduling" }] : []),
+  ];
   return [
-    { label: users, on: true },
-    { label: count(p.whatsappNumbers, "WhatsApp number", "WhatsApp numbers") ?? "WhatsApp numbers", on: p.whatsappNumbers !== 0 },
-    { label: count(p.facebookPages, "Facebook page", "Facebook pages") ?? "Facebook pages", on: p.facebookPages !== 0 },
-    { label: count(p.instagramAccounts, "Instagram account", "Instagram accounts") ?? "Instagram accounts", on: p.instagramAccounts !== 0 },
-    { label: count(p.youtubeChannels, "YouTube channel", "YouTube channels") ?? "YouTube channels", on: p.youtubeChannels !== 0 },
-    { label: "Social inbox", on: p.socialInbox },
-    { label: "AI lead capture", on: p.aiLeadCapture },
-    { label: "Post scheduling", on: p.postScheduling },
-    ...(p.aiCreditPerMonth > 0 ? [{ label: `${p.aiCreditPerMonth.toLocaleString("en-US")} AI credit per month`, on: true }] : []),
+    { title: "Team", rows: [{ icon: <UsersThree weight="duotone" className="size-4 text-[#6719FC]" />, label: users }] },
+    ...(social.length ? [{ title: "Social media", rows: social }] : []),
+    ...(p.aiCreditPerMonth > 0
+      ? [{ title: "AI credits", rows: [{ icon: <Sparkle weight="fill" className="size-4 text-[#6719FC]" />, label: `Rs ${p.aiCreditPerMonth.toLocaleString("en-US")} AI credit / month` }] }]
+      : []),
+    { title: "Other features", rows: other },
   ];
 }
 
@@ -167,7 +193,7 @@ export default function PricingPlans() {
         {plans.map((plan) => (
           <div
             key={plan.code}
-            className={`flex flex-col gap-5 rounded-[22px] p-5 sm:gap-6 sm:rounded-[26px] sm:p-7 ${
+            className={`flex flex-col gap-4 rounded-[22px] p-5 sm:gap-5 sm:rounded-[26px] sm:p-6 ${
               plan.recommended
                 ? "border border-[#c9c1f5] bg-[linear-gradient(180deg,#d9d3fb_0%,#efecfd_55%,#f6f1ea_100%)] shadow-[0_30px_60px_-36px_rgba(73,57,210,0.45)]"
                 : "border border-black/[0.06] bg-white"
@@ -184,15 +210,22 @@ export default function PricingPlans() {
               </p>
               <p className="mt-2 text-[14px] text-[#5b5b63] sm:mt-3 sm:text-[15px]">{plan.bestFor}</p>
             </div>
-            <ul className="flex flex-col gap-2.5 sm:gap-3">
-              {rows(plan)
-                .filter((r) => r.on)
-                .map((r) => (
-                  <li key={r.label} className="flex items-center gap-2.5 text-[14px] sm:text-[15px]">
-                    <Check weight="bold" className="size-4 flex-none text-[#111113]" /> {r.label}
-                  </li>
-                ))}
-            </ul>
+            {/* the features in groups, each under a small heading with a thin line above */}
+            <div className="flex flex-col">
+              {groups(plan).map((g) => (
+                <div key={g.title} className={`flex flex-col gap-1.5 border-t py-2.5 first:pt-3 ${plan.recommended ? "border-[#6719FC]/15" : "border-black/[0.07]"}`}>
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#8e8e97]">{g.title}</p>
+                  <ul className="flex flex-col gap-1.5">
+                    {g.rows.map((r) => (
+                      <li key={r.label} className="flex items-center gap-2 text-[13.5px] sm:text-[14px]">
+                        <span className="grid size-4.5 flex-none place-items-center">{r.icon}</span>
+                        {r.label}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
             <p className="text-[13px] leading-snug text-[#5b5b63]">
               <span className="font-medium text-[#3d3d44]">Charged separately:</span> {plan.chargedSeparately}
             </p>

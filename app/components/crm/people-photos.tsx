@@ -85,11 +85,11 @@ export function StoryPhoto() {
         </div>
         <Reveal className="group relative h-[460px] overflow-hidden rounded-[26px] sm:h-[560px] sm:rounded-[34px] lg:h-[620px]">
           <Image
-            src="/people/biz-big.webp"
-            alt="A fitness studio owner checking her phone at the front desk while a client waits"
+            src="/people/story-gym.webp"
+            alt="A fitness studio manager signing up a new member at the front desk"
             fill
             sizes="(min-width: 1200px) 1152px, 100vw"
-            className="object-cover object-[62%_center] transition-transform duration-[1600ms] ease-out group-hover:scale-[1.03]"
+            className="object-cover object-[72%_center] transition-transform duration-[1600ms] ease-out group-hover:scale-[1.03]"
           />
           {/* a soft shade under the steps, so they read on the photo */}
           <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(17,17,19,0.38)_0%,rgba(17,17,19,0.12)_40%,transparent_65%)] max-sm:bg-[linear-gradient(180deg,transparent_35%,rgba(17,17,19,0.5)_100%)]" />
