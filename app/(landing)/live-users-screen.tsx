@@ -31,7 +31,7 @@ const cols =
   "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 @min-[480px]/org:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_auto] @min-[560px]/org:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_auto] @min-[760px]/org:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto]";
 const newEmail = "bilal.ahmed@example.com";
 
-const ASK = { ask: "Who replied fastest today?", reply: "Ali Raza, in 4 minutes on average. Maha Khan is next with 6 minutes.", action: "View team" };
+const ASK = { ask: "Who replied fastest today?", reply: "Ali Raza, in 4 minutes on average. Maha Khan is next with 6 minutes.", action: "View team", then: [{ ask: "Who needs help this week?", reply: "Hamza Sheikh has 6 leads with no reply for over a day.", action: "Open his leads" }] };
 
 export default function LiveUsersScreen() {
   const root = useRef<HTMLDivElement>(null);

@@ -440,7 +440,7 @@ export function HowDraft() {
         <Reveal className="flex flex-col gap-3 lg:gap-5">
           <ol aria-hidden="true" className="hidden grid-cols-4 gap-5 lg:grid">
             {steps.map(([t], i) => (
-              <li key={t} className="relative flex items-center" style={{ "--i": i } as CSSProperties}>
+              <li key={t} className="relative flex items-center justify-center" style={{ "--i": i } as CSSProperties}>
                 <span
                   className={`how-dot relative z-10 grid size-10 place-items-center rounded-full text-[15px] font-semibold ${
                     i === steps.length - 1
@@ -451,7 +451,8 @@ export function HowDraft() {
                   {i + 1}
                 </span>
                 {i < steps.length - 1 && (
-                  <span className="how-line ml-3 h-0.5 flex-1 rounded-full bg-[linear-gradient(90deg,#c9c1f5,#8f84ee)]" />
+                  // from just past this number to just before the next one, across the gap between the cards
+                  <span className="how-line absolute left-[calc(50%+32px)] top-1/2 h-0.5 w-[calc(100%-44px)] -translate-y-1/2 rounded-full bg-[linear-gradient(90deg,#c9c1f5,#8f84ee)]" />
                 )}
               </li>
             ))}

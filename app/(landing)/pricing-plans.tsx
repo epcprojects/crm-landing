@@ -8,7 +8,7 @@
 
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { Check, Gift, Sparkle, UsersThree } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Check, Gift, Sparkle, UsersThree } from "@phosphor-icons/react/dist/ssr";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "../components/crm/crm-ui";
 import { DemoButton } from "./demo-button";
 import { siteConfig } from "../site-config";
@@ -233,11 +233,15 @@ export default function PricingPlans() {
               {plan.howToBuy === "online" ? (
                 <a
                   href={siteConfig.signUpHref}
-                  className={`inline-flex h-11 w-full items-center justify-center rounded-full px-5 text-[15px] font-medium transition-colors ${
+                  className={`group inline-flex h-11 w-full items-center justify-center rounded-full px-5 text-[15px] font-medium transition-colors ${
                     plan.recommended ? "bg-[#111113] text-white hover:bg-[#2a2a2e]" : "bg-[#f3f0eb] text-[#111113] hover:bg-[#ebe6df]"
                   }`}
                 >
                   Get started
+                  {/* an arrow slides in on hover, as on the demo buttons */}
+                  <span aria-hidden="true" className="ml-0 inline-flex w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:ml-2 group-hover:w-4 group-hover:opacity-100">
+                    <ArrowRight weight="bold" className="size-4 flex-none" />
+                  </span>
                 </a>
               ) : (
                 <DemoButton full light={!plan.recommended}>

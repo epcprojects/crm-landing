@@ -162,7 +162,7 @@ function StagePills({ stages }: { stages: string[] }) {
   }, [stages, open]);
   const hidden = open ? 0 : stages.length - fit;
   return (
-    <ol ref={list} className={`flex flex-wrap gap-1.5 ${open ? "" : "max-h-[58px] overflow-hidden"}`}>
+    <ol ref={list} className="flex flex-wrap gap-1.5">
       {stages.map((st, j) => (
         <li key={st + j} data-pill className={`rounded-full bg-[#f6f7f9] px-2.5 py-1 text-[12.5px] text-[#3d3d44] ${!open && j >= fit ? "hidden" : ""}`}>
           {st}
@@ -223,7 +223,7 @@ export function Industries() {
         </div>
 
         {/* the industry tabs, each icon in its industry's colour; they wrap on laptops and scroll sideways on phones */}
-        <div role="tablist" aria-label="Industries" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0 [&::-webkit-scrollbar]:hidden">
+        <div role="tablist" aria-label="Industries" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-4 pt-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-1 [&::-webkit-scrollbar]:hidden">
           {industries.map((x, i) => (
             <button
               key={x.name}

@@ -11,7 +11,7 @@ import { ArrowRight, ArrowsOutSimple, Ear, Lightning, Microphone, PaperPlaneRigh
 import { PantherVideo } from "./crm-ui";
 import { wait } from "../../(landing)/live-demo";
 
-export type ChatScript = { ask: string; reply: string; action?: string };
+export type ChatScript = { ask: string; reply: string; action?: string; then?: { ask: string; reply: string; action?: string }[] };
 export type Hand = { go: (el: HTMLElement | null | undefined, pause?: number) => Promise<void>; click: () => Promise<void> };
 type Msg = { from: "me" | "ai"; text: string; action?: string };
 
@@ -61,8 +61,10 @@ function Overlay({
   sendRef,
   closeRef,
   right,
+  bottom,
 }: {
   right: string;
+  bottom: string;
   open: boolean;
   typed: string;
   msgs: Msg[];
@@ -80,7 +82,7 @@ function Overlay({
       {/* the chat window */}
       <section
         className={`absolute z-[26] flex flex-col overflow-hidden border border-gray-200 bg-white transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          compact ? "inset-0" : `bottom-3 ${right} h-[min(360px,calc(100%-1.5rem))] w-[300px] rounded-2xl shadow-2xl`
+          compact ? "inset-0" : `${bottom} ${right} h-[min(530px,calc(100%-1.5rem))] w-[340px] rounded-2xl shadow-2xl`
         } ${open ? "translate-y-0 scale-100 opacity-100" : "translate-y-3 scale-95 opacity-0"}`}
         style={{ transformOrigin: "bottom right" }}
       >
@@ -108,7 +110,7 @@ function Overlay({
           </div>
         </header>
 
-        <div className={`flex min-h-0 flex-1 flex-col gap-2 overflow-hidden bg-gray-50 ${compact ? "p-2.5" : "p-3"}`}>
+        <div className={`flex min-h-0 flex-1 flex-col justify-end gap-2 overflow-hidden bg-gray-50 ${compact ? "p-2.5" : "p-3"}`}>
           {!msgs.length && !typing ? (
             // the greeting with the blinking panther, as in an empty chat
             <div className="m-auto flex max-w-[15rem] flex-col items-center gap-1 text-center">
@@ -172,7 +174,7 @@ function Overlay({
       </section>
 
       {/* the floating mascot button at the bottom right, with its note while the chat is closed */}
-      <div className={`absolute z-[25] flex flex-col items-end transition-opacity duration-200 ${compact ? "bottom-[78px] right-2" : `bottom-3 ${right}`} ${open ? "opacity-0" : "opacity-100"}`}>
+      <div className={`absolute z-[25] flex flex-col items-end transition-opacity duration-200 ${compact ? "bottom-[78px] right-2" : `${bottom} ${right}`} ${open ? "opacity-0" : "opacity-100"}`}>
         {!open && bubble ? (
           <div key={bubble.title} className="buddy-pop relative mb-3 w-[230px]">
             <div className="relative flex flex-col items-start gap-1 rounded-2xl border border-violet-200/80 bg-white py-3 pl-3.5 pr-8 text-left shadow-[0_12px_32px_rgba(76,29,149,0.18)]">
@@ -201,7 +203,7 @@ function Overlay({
 
 export function useMascotChat(
   script: ChatScript,
-  { compact = false, bubble, right = "right-3" }: { compact?: boolean; bubble?: { title: string; text: string; action?: string } | null; right?: string } = {},
+  { compact = false, bubble, right = "right-3", bottom = "bottom-3" }: { compact?: boolean; bubble?: { title: string; text: string; action?: string } | null; right?: string; bottom?: string } = {},
 ) {
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
@@ -235,23 +237,31 @@ export function useMascotChat(
       await wait(650);
       await hand.go(input.current, 700);
       await hand.click();
-      for (const ch of script.ask) {
+      const turns = [script, ...(script.then ?? [])];
+      for (const [n, turn] of turns.entries()) {
+        if (n > 0) {
+          await wait(1800);
+          await hand.go(input.current, 700);
+          await hand.click();
+        }
+        for (const ch of turn.ask) {
+          if (!alive()) return;
+          setTyped((s) => s + ch);
+          await wait(42);
+        }
+        await wait(300);
+        await hand.go(send.current, 600);
+        await hand.click();
         if (!alive()) return;
-        setTyped((s) => s + ch);
-        await wait(42);
+        setTyped("");
+        setMsgs((m) => [...m, { from: "me", text: turn.ask }]);
+        await wait(400);
+        setTyping(true);
+        await wait(1500);
+        if (!alive()) return;
+        setTyping(false);
+        setMsgs((m) => [...m, { from: "ai", text: turn.reply, action: turn.action }]);
       }
-      await wait(300);
-      await hand.go(send.current, 600);
-      await hand.click();
-      if (!alive()) return;
-      setTyped("");
-      setMsgs([{ from: "me", text: script.ask }]);
-      await wait(400);
-      setTyping(true);
-      await wait(1300);
-      if (!alive()) return;
-      setTyping(false);
-      setMsgs((m) => [...m, { from: "ai", text: script.reply, action: script.action }]);
       await wait(3400);
       await hand.go(close.current, 700);
       await hand.click();
@@ -263,6 +273,6 @@ export function useMascotChat(
     [],
   );
 
-  const overlay = <Overlay open={open} typed={typed} msgs={msgs} typing={typing} compact={compact} bubble={bubble} btnRef={btn} inputRef={input} sendRef={send} closeRef={close} right={right} />;
-  return { overlay, play, reset };
+  const overlay = <Overlay open={open} typed={typed} msgs={msgs} typing={typing} compact={compact} bubble={bubble} btnRef={btn} inputRef={input} sendRef={send} closeRef={close} right={right} bottom={bottom} />;
+  return { overlay, play, reset, open };
 }

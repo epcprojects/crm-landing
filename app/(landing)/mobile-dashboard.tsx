@@ -90,7 +90,7 @@ export default function MobileDashboard({ active = true }: { active?: boolean })
   const [picked, setPicked] = useState<StatusKey | null>(null);
   const [touch, setTouch] = useState<Touch | null>(null);
   // the AI Mascot above the tab bar: once a round, the fingertip opens it and asks a question
-  const chat = useMascotChat({ ask: "Any new leads?", reply: "Yes, 3 new leads from WhatsApp in the last hour.", action: "Open leads" }, { compact: true });
+  const chat = useMascotChat({ ask: "Any new leads?", reply: "Yes, 3 new leads from WhatsApp in the last hour.", action: "Open leads", then: [{ ask: "Reply to them for me", reply: "Sent a welcome message to all 3 and asked what they need.", action: "See chats" }] }, { compact: true });
 
   // the script: swipe through the list, search, filter, and start again
   useEffect(() => {

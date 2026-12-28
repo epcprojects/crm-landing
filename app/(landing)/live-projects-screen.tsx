@@ -29,7 +29,7 @@ const projects: { name: string; type: Kind; total: number; breakdown: [StatusKey
 const projectColor: Record<string, string> = { "Fitness Club (Memberships)": "#0BA5EC", "Auto Showroom (Sales)": "#6719FC", "City Clinic": "#17B26A", "Glow Salon": "#F79009", "Corporate Training": "#875BF7" };
 const cols = "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 @min-[700px]/proj:grid-cols-[minmax(0,1.1fr)_80px_minmax(0,2.6fr)]";
 
-const ASK = { ask: "Which project has the most new leads?", reply: "Fitness Club, with 7 new leads this week and 23 being contacted.", action: "Open project" };
+const ASK = { ask: "Which project has the most new leads?", reply: "Fitness Club, with 7 new leads this week and 23 being contacted.", action: "Open project", then: [{ ask: "Who is handling most of them?", reply: "Ali Raza has 4 of them, and 2 are still waiting for a first reply.", action: "Assign to Maha" }] };
 
 export default function LiveProjectsScreen() {
   const root = useRef<HTMLDivElement>(null);

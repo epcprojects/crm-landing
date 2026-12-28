@@ -563,7 +563,7 @@ export default function OptionTwoPage() {
                 <p className="max-w-[38rem] text-[15px] text-[#3d3d44] sm:text-[17px]">
                   Book a free demo and watch the AI reply to a customer, add the lead and help you assign it to the right person.
                 </p>
-                <DemoButton>Book my free demo</DemoButton>
+                <DemoButton hoverArrow>Book my free demo</DemoButton>
                 <p className="text-[14px] text-[#5b5b63]">The demo is free and takes about 20 minutes.</p>
               </div>
             </section>

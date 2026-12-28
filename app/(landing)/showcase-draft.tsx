@@ -35,7 +35,7 @@ export default function ShowcaseDraft() {
             Manage all your leads and team in one agentic AI system
           </h2>
           {/* the same demo button as the rest of the page, in its light form for the gradient */}
-          <DemoButton light>Book a free demo</DemoButton>
+          <DemoButton raised hoverArrow>Book a free demo</DemoButton>
         </div>
 
         {/* the live app: the desktop screen, with the phone over its right edge on laptops */}
