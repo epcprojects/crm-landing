@@ -180,3 +180,9 @@ The "more human" look changes (H1 to H7) were tried and fully reverted; the page
 | H27 | Business gallery counter: the open card number is larger, and the thin line is now one short bar per card (passed, filling, empty), each one clickable. Card names and plus icons hide at once when a card opens, so they never sit on the quote | `components/crm/people-gallery.tsx` |
 | H28 | Business gallery: the + on the closed cards removed | `components/crm/people-gallery.tsx` |
 | H29 | Business gallery: the business name pills are darker frosted glass, so the white text reads on light photos too | `components/crm/people-gallery.tsx` |
+
+## Legal pages
+
+| # | Change | Files |
+|---|---|---|
+| L1 | Privacy Policy, Terms of Service and Data Deletion Instructions replaced with the 28 December 2026 versions (TikTok added throughout). Every word of the supplied documents kept; headings, bold labels and lists in the existing page format | `app/legal-content.ts` |
