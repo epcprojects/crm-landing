@@ -27,7 +27,7 @@ type Feature = {
 const features: Feature[] = [
   {
     title: "AI-Powered Lead Qualifications through Social Media",
-    line: "AI reads your Facebook, Instagram and WhatsApp enquiries and marks the serious buyers, so agents call the right people first.",
+    line: "AI reads your Facebook, Instagram and WhatsApp enquiries and marks the serious customers, so your team calls the right people first.",
     tags: ["Facebook", "Instagram", "WhatsApp"],
     icon: "/option-2/feat-ai.webp",
     photo: "/option-2/feat-1.webp",
@@ -38,22 +38,22 @@ const features: Feature[] = [
   },
   {
     title: "Leads and clients management",
-    line: "Every enquiry lands on one file with its project, agent, calls and WhatsApp chats, so nothing gets lost between agents.",
+    line: "Every enquiry lands on one file with its project, owner, calls and WhatsApp chats, so nothing gets lost in your team.",
     tags: ["One file per client", "Calls and WhatsApp", "Full history"],
     icon: "/option-2/feat-soft-1.webp",
     photo: "/option-2/feat-1.webp",
     focus: "50% 15%",
-    alt: "An office owner reviewing new leads on his laptop",
+    alt: "A business owner reviewing new leads on his laptop",
     tint: "#8b6fe0",
   },
   {
     title: "Reminders for every follow-up",
-    line: "Calls, visits and payments each get a reminder with an owner. Late ones turn red before a client goes cold.",
-    tags: ["Calls", "Site visits", "Payments"],
+    line: "Calls, appointments and payments each get a reminder with an owner. Late ones turn red before a client goes cold.",
+    tags: ["Calls", "Appointments", "Payments"],
     icon: "/option-2/feat-soft-2.webp",
     photo: "/option-2/feat-2.webp",
     focus: "50% 15%",
-    alt: "An agent holding up a reminder on her phone",
+    alt: "A salesperson holding up a reminder on her phone",
     tint: "#3fae78",
   },
   {
@@ -68,8 +68,8 @@ const features: Feature[] = [
   },
   {
     title: "Unlimited project creation",
-    line: "Add every society, tower and phase you sell. Each keeps its own leads, units and agents, with no limit.",
-    tags: ["Societies", "Towers and phases", "No limits"],
+    line: "Add every product, service, branch or campaign. Each keeps its own leads and team, with no limit.",
+    tags: ["Products and services", "Branches and campaigns", "No limits"],
     icon: "/option-2/feat-soft-8.webp",
     photo: "/option-2/feat-8.webp",
     focus: "50% 30%",
@@ -77,19 +77,19 @@ const features: Feature[] = [
     tint: "#5b6ee1",
   },
   {
-    title: "Complete agents management",
-    line: "Add agents, choose their projects and see who replies fast and who is closing, without having to ask anyone.",
-    tags: ["Invite agents", "Assign projects", "Track replies"],
+    title: "Complete team management",
+    line: "Add your team, choose their projects and see who replies fast and who is closing, without having to ask anyone.",
+    tags: ["Invite your team", "Assign projects", "Track replies"],
     icon: "/option-2/feat-soft-3.webp",
     photo: "/option-2/feat-3.webp",
     focus: "50% 10%",
-    alt: "A sales manager with his team of agents",
+    alt: "A sales manager with his sales team",
     tint: "#4a8ee8",
   },
   {
     title: "Role-based access control",
-    line: "Give each person a role, so agents see only their own clients while managers and owners see the whole office.",
-    tags: ["Owner", "Manager", "Agent"],
+    line: "Give each person a role, so salespeople see only their own clients while managers and owners see the whole business.",
+    tags: ["Owner", "Manager", "Salesperson"],
     icon: "/option-2/feat-soft-9.webp",
     photo: "/option-2/feat-9.webp",
     focus: "50% 30%",
@@ -98,12 +98,12 @@ const features: Feature[] = [
   },
   {
     title: "Advanced analytics and reporting",
-    line: "Leads, visits and closed deals per project and per agent, in clear reports your Monday meeting can run on.",
-    tags: ["Per project", "Per agent", "Weekly reports"],
+    line: "Leads, appointments and closed deals per project and per person, in clear reports your Monday meeting can run on.",
+    tags: ["Per project", "Per person", "Weekly reports"],
     icon: "/option-2/feat-soft-4.webp",
     photo: "/option-2/feat-4.webp",
     focus: "50% 15%",
-    alt: "An office manager presenting sales charts",
+    alt: "A manager presenting sales charts",
     tint: "#ee7a3f",
   },
   {
@@ -118,8 +118,8 @@ const features: Feature[] = [
   },
   {
     title: "Mobile app for your team",
-    line: "Agents update clients from the site visit itself. The same file is waiting on the office laptop when they are back.",
-    tags: ["Android and iPhone", "On site", "Always in sync"],
+    line: "Your team updates clients from anywhere, even on the go. The same file is waiting on the office laptop when they are back.",
+    tags: ["Android and iPhone", "On the go", "Always in sync"],
     icon: "/option-2/feat-soft-5.webp",
     photo: "/option-2/feat-5.webp",
     focus: "50% 15%",
@@ -138,12 +138,12 @@ const features: Feature[] = [
   },
   {
     title: "Onboarding support for your team",
-    line: "We set up your projects, move your existing client list in and train your agents, so the office is running in days.",
-    tags: ["Setup", "Data import", "Agent training"],
+    line: "We set up your projects, move your existing client list in and train your team, so you are up and running in days.",
+    tags: ["Setup", "Data import", "Team training"],
     icon: "/option-2/feat-soft-12.webp",
     photo: "/option-2/feat-12.webp",
     focus: "50% 50%",
-    alt: "A trainer showing an office team how to use the app",
+    alt: "A trainer showing a team how to use the app",
     tint: "#7cb342",
   },
   {
@@ -171,10 +171,10 @@ export default function FeaturesList() {
             <span className="rounded-full bg-[#f3f4f6] px-3 py-1.5 text-[12.5px] font-medium text-[#111113] sm:text-[13px]">Features</span>
             <h2 id="features-heading" className="text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-[clamp(2.1rem,4.4vw,3.25rem)] sm:text-wrap">
               {/* two lines from tablets up: the first line never breaks */}
-              <span className="sm:whitespace-nowrap">Everything your office needs,</span>
-              <br className="hidden sm:block" /> without the{" "}
+              <span className="lg:whitespace-nowrap">One system that manages your business</span>
+              <br className="hidden lg:block" /> and works{" "}
               <span className="relative inline-block">
-                chasing
+                alongside
                 <svg aria-hidden="true" viewBox="0 0 240 20" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-3 left-0 h-[0.3em] w-full">
                   <defs>
                     <linearGradient id="features-list-underline" x1="0" x2="1" y1="0" y2="0">
@@ -184,11 +184,12 @@ export default function FeaturesList() {
                   </defs>
                   <path d="M4 14 C 60 6, 150 4, 236 9" pathLength={1} fill="none" stroke="url(#features-list-underline)" strokeWidth="6" strokeLinecap="round" className="underline-draw" />
                 </svg>
-              </span>
+              </span>{" "}
+              your team
             </h2>
           </div>
           <p className="max-w-[34rem] text-[15px] leading-relaxed text-[#5b5b63] sm:text-[17px] sm:text-balance">
-            One CRM for your leads, agents, projects and numbers, with real people to help your team get started.
+            Endpoint Leads brings your whole business together. Its agentic AI understands what needs to be done and helps you do it.
           </p>
         </div>
 
@@ -211,13 +212,27 @@ export default function FeaturesList() {
                     f.big ? "size-14 sm:size-16 lg:size-20" : "size-12 sm:size-14"
                   }`}
                 >
-                  <Image
-                    src={f.icon}
-                    alt=""
-                    width={128}
-                    height={128}
-                    className={`drop-shadow-[0_4px_6px_rgba(17,17,19,0.12)] ${f.big ? "size-9 sm:size-11 lg:size-14" : "size-7 sm:size-9"}`}
-                  />
+                  {f.big ? (
+                    // the CRM's own AI mascot, the same blinking panther the app shows
+                    <video
+                      aria-hidden="true"
+                      src="/option-2/panther-blink.mp4"
+                      poster="/option-2/panther-mascot.jpg"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="size-11 translate-y-0.5 object-contain sm:size-13 lg:size-16"
+                    />
+                  ) : (
+                    <Image
+                      src={f.icon}
+                      alt=""
+                      width={128}
+                      height={128}
+                      className={`drop-shadow-[0_4px_6px_rgba(17,17,19,0.12)] ${f.big ? "size-9 sm:size-11 lg:size-14" : "size-7 sm:size-9"}`}
+                    />
+                  )}
                 </span>
                 {/* the title; the big card's sits at the bottom */}
                 <div className={`flex min-w-0 flex-1 flex-col pt-5 sm:pt-7 ${f.big ? "justify-end" : ""}`}>

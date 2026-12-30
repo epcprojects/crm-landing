@@ -140,10 +140,10 @@ function BannerStat({ label, count, color }: { label: string; count: number; col
 }
 
 const projectTone: Record<string, string> = {
-  "Bahria Town (Plots)": "#0ba5ec",
-  "Tower B (Sales)": "#12b76a",
-  "City Rentals": "#0ba5ec",
-  "Phase 7 Shops": "#12b76a",
+  "Fitness Club (Memberships)": "#0ba5ec",
+  "Auto Showroom (Sales)": "#12b76a",
+  "City Clinic": "#0ba5ec",
+  "Glow Salon": "#12b76a",
   Construction: "#12b76a",
 };
 const initialsOf = (name: string) =>
@@ -185,11 +185,11 @@ const leadStats: [StatusKey, number][] = [
 ];
 
 const leads: { ref: string; title: string; project: string; contact: string; phone: string; agent: [string, string]; status: StatusKey }[] = [
-  { ref: "EL-1847", title: "10 marla plot, G block", project: "Bahria Town (Plots)", contact: "Usman Tariq", phone: "0300 ••• 4521", agent: ["AR", "Ali Raza"], status: "new" },
-  { ref: "EL-1846", title: "Shop for rent, F-10", project: "City Rentals", contact: "Sara Khan", phone: "0321 ••• 8830", agent: ["MK", "Maha Khan"], status: "new" },
-  { ref: "EL-1845", title: "2 bed apartment on loan", project: "Tower B (Sales)", contact: "Bilal Ahmed", phone: "0333 ••• 1975", agent: ["ZA", "Zoya Ahmed"], status: "contacted" },
-  { ref: "EL-1844", title: "Studio apartment for rent", project: "City Rentals", contact: "Hina Raza", phone: "0345 ••• 6602", agent: ["HS", "Hamza Sheikh"], status: "visit" },
-  { ref: "EL-1843", title: "Corner shop, Phase 7", project: "Phase 7 Shops", contact: "Ayesha Malik", phone: "0312 ••• 2748", agent: ["AR", "Ali Raza"], status: "quote" },
+  { ref: "EL-1847", title: "3-month gym plan", project: "Fitness Club (Memberships)", contact: "Usman Tariq", phone: "0300 ••• 4521", agent: ["AR", "Ali Raza"], status: "new" },
+  { ref: "EL-1846", title: "Skin treatment, 6 sessions", project: "City Clinic", contact: "Sara Khan", phone: "0321 ••• 8830", agent: ["MK", "Maha Khan"], status: "new" },
+  { ref: "EL-1845", title: "Sedan on easy instalments", project: "Auto Showroom (Sales)", contact: "Bilal Ahmed", phone: "0333 ••• 1975", agent: ["ZA", "Zoya Ahmed"], status: "contacted" },
+  { ref: "EL-1844", title: "Dental check-up", project: "City Clinic", contact: "Hina Raza", phone: "0345 ••• 6602", agent: ["HS", "Hamza Sheikh"], status: "visit" },
+  { ref: "EL-1843", title: "Bridal makeup package", project: "Glow Salon", contact: "Ayesha Malik", phone: "0312 ••• 2748", agent: ["AR", "Ali Raza"], status: "quote" },
 ];
 
 const leadCols = "grid grid-cols-[1fr_auto] items-center gap-3 sm:grid-cols-[0.6fr_1.5fr_1.4fr_auto] lg:grid-cols-[0.6fr_1.4fr_1.4fr_1.2fr_1.2fr_auto]";
@@ -274,11 +274,11 @@ export function LeadsScreen() {
 /* ------------------------------ 2. users -------------------------------- */
 
 const users: { name: string; email: string; tone: string; role: "Agents" | "VIEWER"; projects: string[] }[] = [
-  { name: "Ali Raza", email: "ali.raza@example.com", tone: "bg-[#e0f2fe] text-[#026aa2]", role: "Agents", projects: ["Bahria Town (Plots)", "Phase 7 Shops"] },
-  { name: "Maha Khan", email: "maha.khan@example.com", tone: "bg-[#fce7f6] text-[#c11574]", role: "Agents", projects: ["City Rentals"] },
-  { name: "Zoya Ahmed", email: "zoya.ahmed@example.com", tone: "bg-[#d1fadf] text-[#067647]", role: "Agents", projects: ["Tower B (Sales)", "City Rentals"] },
-  { name: "Hamza Sheikh", email: "hamza.sheikh@example.com", tone: "bg-[#fef0c7] text-[#b54708]", role: "Agents", projects: ["City Rentals", "Phase 7 Shops"] },
-  { name: "Sana Iqbal", email: "sana.iqbal@example.com", tone: "bg-[#ebe9fe] text-[#5925dc]", role: "VIEWER", projects: ["Bahria Town (Plots)", "Tower B (Sales)"] },
+  { name: "Ali Raza", email: "ali.raza@example.com", tone: "bg-[#e0f2fe] text-[#026aa2]", role: "Agents", projects: ["Fitness Club (Memberships)", "Glow Salon"] },
+  { name: "Maha Khan", email: "maha.khan@example.com", tone: "bg-[#fce7f6] text-[#c11574]", role: "Agents", projects: ["City Clinic"] },
+  { name: "Zoya Ahmed", email: "zoya.ahmed@example.com", tone: "bg-[#d1fadf] text-[#067647]", role: "Agents", projects: ["Auto Showroom (Sales)", "City Clinic"] },
+  { name: "Hamza Sheikh", email: "hamza.sheikh@example.com", tone: "bg-[#fef0c7] text-[#b54708]", role: "Agents", projects: ["City Clinic", "Glow Salon"] },
+  { name: "Sana Iqbal", email: "sana.iqbal@example.com", tone: "bg-[#ebe9fe] text-[#5925dc]", role: "VIEWER", projects: ["Fitness Club (Memberships)", "Auto Showroom (Sales)"] },
   { name: "Omar Farooq", email: "omar.farooq@example.com", tone: "bg-[#e0f2fe] text-[#026aa2]", role: "Agents", projects: ["Construction"] },
 ];
 
@@ -362,10 +362,10 @@ export function UsersScreen() {
 /* ----------------------------- 3. projects ------------------------------ */
 
 const projects: { name: string; type: string; total: number; breakdown: [StatusKey, number][] }[] = [
-  { name: "Bahria Town (Plots)", type: "Sales", total: 294, breakdown: [["new", 7], ["contacted", 23], ["visit", 17], ["quote", 26], ["hold", 64], ["won", 4], ["lost", 147]] },
-  { name: "Tower B (Sales)", type: "Sales", total: 448, breakdown: [["new", 2], ["contacted", 17], ["visit", 49], ["quote", 100], ["token", 3], ["won", 6], ["lost", 178]] },
-  { name: "City Rentals", type: "Rental", total: 635, breakdown: [["new", 24], ["contacted", 198], ["visit", 11], ["quote", 36], ["nego", 13], ["won", 2]] },
-  { name: "Phase 7 Shops", type: "Sales", total: 67, breakdown: [["contacted", 1], ["qualified", 2], ["quote", 14], ["hold", 3], ["lost", 46]] },
+  { name: "Fitness Club (Memberships)", type: "Sales", total: 294, breakdown: [["new", 7], ["contacted", 23], ["visit", 17], ["quote", 26], ["hold", 64], ["won", 4], ["lost", 147]] },
+  { name: "Auto Showroom (Sales)", type: "Sales", total: 448, breakdown: [["new", 2], ["contacted", 17], ["visit", 49], ["quote", 100], ["token", 3], ["won", 6], ["lost", 178]] },
+  { name: "City Clinic", type: "Rental", total: 635, breakdown: [["new", 24], ["contacted", 198], ["visit", 11], ["quote", 36], ["nego", 13], ["won", 2]] },
+  { name: "Glow Salon", type: "Sales", total: 67, breakdown: [["contacted", 1], ["qualified", 2], ["quote", 14], ["hold", 3], ["lost", 46]] },
   { name: "Construction", type: "Development", total: 10, breakdown: [["contacted", 2], ["visit", 2], ["quote", 3], ["hold", 3]] },
 ];
 

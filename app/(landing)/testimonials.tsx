@@ -38,15 +38,15 @@ const FEMALE = "/avatars/avatar-female.svg";
 // reviews in the scrolling column, men and women mixed in a loose order
 // (sample quotes and names, like the rest of the site)
 const scrolling = [
-  { quote: "Interested buyers used to go quiet before we noticed. Now late follow-ups stand out immediately.", name: "Usman Qureshi", avatar: MALE, office: "Qureshi & Co, Karachi" },
-  { quote: "I stopped keeping next steps in my head. The system tells each agent who to call today.", name: "Ayesha Malik", avatar: FEMALE, office: "Malik Properties, Rawalpindi" },
-  { quote: "Site visits used to clash between agents. Now the whole team works from the same calendar.", name: "Faisal Iqbal", avatar: MALE, office: "Iqbal Estates, Faisalabad" },
-  { quote: "Our agents update leads from the site itself. The office sees it before they are back.", name: "Hamza Sheikh", avatar: MALE, office: "Sheikh Builders, Multan" },
-  { quote: "One file per client, with every WhatsApp conversation in it. Handing over a client is no longer a problem.", name: "Maryam Shah", avatar: FEMALE, office: "Shah Realty, Lahore" },
-  { quote: "We finally know which projects bring buyers and which only bring questions.", name: "Kamran Akhtar", avatar: MALE, office: "Akhtar Developers, Islamabad" },
-  { quote: "We moved our clients in and were running in days. The team picked it up without any training.", name: "Sana Tariq", avatar: FEMALE, office: "Bahria Homes, Islamabad" },
-  { quote: "Agents see only their own clients, and I see the whole office. That alone was worth it.", name: "Nadia Hussain", avatar: FEMALE, office: "Hussain Properties, Karachi" },
-  { quote: "Quotations go out the same day now. Nothing waits in someone's inbox any more.", name: "Imran Butt", avatar: MALE, office: "Butt & Sons Realty, Gujranwala" },
+  { quote: "Interested customers used to go quiet before we noticed. Now late follow-ups stand out immediately.", name: "Usman Qureshi", avatar: MALE, office: "Qureshi & Co, Karachi" },
+  { quote: "I stopped keeping next steps in my head. The system tells each person on the team who to call today.", name: "Ayesha Malik", avatar: FEMALE, office: "Malik Fitness, Rawalpindi" },
+  { quote: "Appointments used to clash across the team. Now everyone works from the same calendar.", name: "Faisal Iqbal", avatar: MALE, office: "Iqbal Motors, Faisalabad" },
+  { quote: "Our sales team updates leads on the go. The office sees it before they are back.", name: "Hamza Sheikh", avatar: MALE, office: "Sheikh Solar, Multan" },
+  { quote: "One file per client, with every WhatsApp conversation in it. Handing over a client is no longer a problem.", name: "Maryam Shah", avatar: FEMALE, office: "Shah Dental, Lahore" },
+  { quote: "We finally know which campaigns bring customers and which only bring questions.", name: "Kamran Akhtar", avatar: MALE, office: "Akhtar Academy, Islamabad" },
+  { quote: "We moved our clients in and were running in days. The team picked it up without any training.", name: "Sana Tariq", avatar: FEMALE, office: "Noor Salon, Islamabad" },
+  { quote: "Each salesperson sees only their own clients, and I see the whole business. That alone was worth it.", name: "Nadia Hussain", avatar: FEMALE, office: "Hussain Travels, Karachi" },
+  { quote: "Quotations go out the same day now. Nothing waits in someone's inbox any more.", name: "Imran Butt", avatar: MALE, office: "Butt & Sons Furniture, Gujranwala" },
 ];
 
 // numbers from the home page, each with a clay icon
@@ -65,7 +65,7 @@ export default function Testimonials() {
           <div className="flex flex-col items-start gap-3 sm:gap-5">
             <span className="rounded-full bg-white/10 px-3 py-1.5 text-[13px] text-white/90">Testimonials</span>
             <h2 className="text-[1.75rem] sm:text-[clamp(2.2rem,4.6vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
-              What offices say
+              What businesses say
               <br />
               about{" "}
               <span className="relative inline-block">
@@ -109,7 +109,7 @@ export default function Testimonials() {
                 &ldquo;For the first time I can see who is closing and who is slow to reply, without asking anyone.&rdquo;
               </blockquote>
             </div>
-            <Person src={MALE} name="Bilal Ahmed" office="City Rentals, Lahore" />
+            <Person src={MALE} name="Bilal Ahmed" office="City Clinic, Lahore" />
           </figure>
 
           {/* quote cards drifting upward in a loop; the list is doubled so

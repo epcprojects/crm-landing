@@ -26,9 +26,9 @@ const labelMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI-Powered Real Estate Business Management Software | Endpoint Leads",
+  title: "AI-Powered Lead Management Software for Every Business | Endpoint Leads",
   description:
-    "Endpoint Leads is an advanced AI-Powered Real Estate business management solution. Manage all your Clients, Leads and Agent's activity from one place and Scale your business fast.",
+    "Endpoint Leads is an advanced AI-powered lead and business management system for every kind of business. Manage all your clients, leads and team's activity from one place and scale your business fast.",
   applicationName: "Endpoint Leads",
   metadataBase: new URL(siteUrl),
   authors: [{ name: "Endpoint Clients", url: siteUrl }],
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Endpoint Leads",
-    title: "AI-Powered Real Estate Business Management Software | Endpoint Leads",
+    title: "AI-Powered Lead Management Software for Every Business | Endpoint Leads",
     description:
-      "Endpoint Leads is an advanced AI-Powered Real Estate business management solution. Manage all your Clients, Leads and Agent's activity from one place and Scale your business fast.",
+      "Endpoint Leads is an advanced AI-powered lead and business management system for every kind of business. Manage all your clients, leads and team's activity from one place and scale your business fast.",
     locale: "en_US",
     url: "/",
     images: [
@@ -65,9 +65,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI-Powered Real Estate Business Management Software | Endpoint Leads",
+    title: "AI-Powered Lead Management Software for Every Business | Endpoint Leads",
     description:
-      "Endpoint Leads is an advanced AI-Powered Real Estate business management solution. Manage all your Clients, Leads and Agent's activity from one place and Scale your business fast.",
+      "Endpoint Leads is an advanced AI-powered lead and business management system for every kind of business. Manage all your clients, leads and team's activity from one place and scale your business fast.",
     images: [
       {
         url: "/og/og-wide.jpg",
@@ -100,7 +100,7 @@ export const metadata: Metadata = {
   },
   // Windows start-menu tile
   other: {
-    "msapplication-TileColor": "#0891b3",
+    "msapplication-TileColor": "#4939d2",
     "msapplication-TileImage": "/icons/mstile-150x150.png",
   },
   ...(process.env.GOOGLE_SITE_VERIFICATION
@@ -110,7 +110,7 @@ export const metadata: Metadata = {
 
 // the browser bar and installed-app title bar take the logo's teal
 export const viewport: Viewport = {
-  themeColor: "#0891b3",
+  themeColor: "#4939d2",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -8,16 +8,16 @@ export default function manifest(): MetadataRoute.Manifest {
   const sizes = [72, 128, 144, 152, 192, 256, 384, 512];
   return {
     id: "/",
-    name: "Endpoint Leads | Real Estate CRM",
+    name: "Endpoint Leads | AI Lead Management",
     short_name: "Endpoint Leads",
     description:
-      "Endpoint Leads is an advanced AI-Powered Real Estate business management solution. Manage all your Clients, Leads and Agent's activity from one place and Scale your business fast.",
+      "Endpoint Leads is an advanced AI-powered lead and business management system for every kind of business. Manage all your clients, leads and team's activity from one place and scale your business fast.",
     start_url: "/",
     scope: "/",
     display: "standalone",
     orientation: "any",
     background_color: "#ffffff",
-    theme_color: "#0891b3",
+    theme_color: "#4939d2",
     categories: ["business", "productivity"],
     icons: [
       ...sizes.map((s) => ({ src: `/icons/icon-${s}x${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "any" as const })),

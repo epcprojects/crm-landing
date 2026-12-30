@@ -8,16 +8,7 @@
 
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
-import {
-  Buildings,
-  CalendarCheck,
-  Check,
-  Lightning,
-  SealPercent,
-  ShieldCheck,
-  Trophy,
-  UserCheck,
-} from "@phosphor-icons/react/dist/ssr";
+import { Buildings, CalendarCheck, Check, Lightning, SealPercent, ShieldCheck, Trophy, UserCheck, Kanban, TreeStructure } from "@phosphor-icons/react/dist/ssr";
 import { Option2ContactProvider } from "./demo-popup";
 import Faq from "./faq";
 import FeaturesList from "./features-list";
@@ -25,15 +16,16 @@ import { officeLogos } from "./office-logos";
 import WhyStackCopy from "./why-stack-copy";
 
 /** The duplicate "Why Endpoint Leads" deck stays hidden until this is true. */
+const SHOW_OLD_BENTO = false;
 const SHOW_WHY_COPY = false;
 import { Option2Footer, Option2Header } from "./chrome";
 import BackToTop from "../components/back-to-top";
 import FloatingDock from "./floating-dock";
 import FitScale from "./fit-scale";
-import { AgentBreakdown, NotesFollowUps, QuietLead, StageCounts, WaitingLeads } from "../components/problem-section";
+import { AgentScores, ManualEntry, PipelineCounts, UnansweredInbox, UnownedLeads } from "../components/crm/problem-widgets";
 import Reveal from "../components/reveal";
 import CountUp from "../components/count-up";
-import { AppFrame } from "../components/dashboard-screens";
+import { CrmFrame } from "../components/crm/crm-ui";
 import LiveProjectsScreen from "./live-projects-screen";
 import LiveUsersScreen from "./live-users-screen";
 import { PanelToasts, type DemoToast } from "./live-demo";
@@ -41,7 +33,13 @@ import ReachUsForm from "./reach-us-form";
 import WhatsappIcon from "../components/whatsapp-icon";
 import { DemoButton } from "./demo-button";
 import Devices from "./devices";
+import { PeopleBento, StoryPhoto } from "../components/crm/people-photos";
+import { PeopleGallery } from "../components/crm/people-gallery";
+import { Industries } from "../components/crm/industries";
+import ShowcaseDraft from "./showcase-draft";
 import Testimonials from "./testimonials";
+import PricingPlans from "./pricing-plans";
+import { HeroCtas, AssistantsDraft, CompareDraft, HowDraft, OfficesDraft } from "./artifact-draft";
 
 
 
@@ -147,23 +145,28 @@ function Mark({ id, children }: { id: string; children: ReactNode }) {
 }
 
 /** Section heading styled like the FAQ: a grey pill, then the headline. */
-function SectionHead({ eyebrow, title, line }: { eyebrow: string; title: ReactNode; line?: string }) {
+function SectionHead({ eyebrow, title, line, wide }: { eyebrow: string; title: ReactNode; line?: string; wide?: boolean }) {
   return (
     <div className="flex flex-col items-center gap-3 text-center sm:gap-5">
       <span className="rounded-full bg-[#f3f4f6] px-3 py-1.5 text-[12.5px] font-medium text-[#111113] sm:text-[13px]">{eyebrow}</span>
       <h2 className="text-[1.75rem] sm:text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-balance">{title}</h2>
-      {line && <p className="max-w-[34rem] text-[15px] text-[#5b5b63] sm:text-[17px]">{line}</p>}
+      {line && <p className={`${wide ? "max-w-[50rem] text-balance" : "max-w-[34rem]"} text-[15px] text-[#5b5b63] sm:text-[17px]`}>{line}</p>}
     </div>
   );
 }
 
-/** The app screen in a soft rounded frame. */
+/** The app screen in a soft rounded frame: the new CRM's sidebar and top bar around the page. */
 function Screen({ active, children }: { active: string; children: ReactNode }) {
+  const page =
+    active === "Projects"
+      ? { nav: "Projects" as const, title: "Projects", icon: <Kanban size={20} weight="duotone" /> }
+      : { nav: "Organization" as const, title: "Organization", icon: <TreeStructure size={20} weight="duotone" /> };
   return (
-    <div className="overflow-hidden rounded-[22px] border border-white/70 bg-white/60 p-2 shadow-[0_40px_80px_-40px_rgba(30,40,70,0.45)] backdrop-blur sm:rounded-[28px] sm:p-3">
-      {/* on phones the frame takes its content's height, with no minimum, so no empty space is left at the bottom */}
-      <div className="overflow-hidden rounded-[16px] border border-black/[0.05] bg-white max-sm:[&>div]:min-h-0 sm:rounded-[20px]">
-        <AppFrame active={active} logo={<img src="/option-2/endpoint-mark.svg" alt="" className="size-7" />}>{children}</AppFrame>
+    <div className="overflow-hidden rounded-[22px] border border-white/70 bg-white/60 p-1.5 shadow-[0_40px_80px_-40px_rgba(30,40,70,0.45)] backdrop-blur sm:rounded-[28px] sm:p-2.5">
+      <div className="overflow-hidden rounded-[16px] border border-black/[0.05] sm:rounded-[20px]">
+        <CrmFrame active={page.nav} title={page.title} icon={page.icon} className="sm:[zoom:0.8]">
+          {children}
+        </CrmFrame>
       </div>
     </div>
   );
@@ -257,15 +260,15 @@ function Split({
 // notifications that arrive one by one on the Projects and Users panels
 const projectToasts: DemoToast[] = [
   { icon: <WhatsappIcon className="size-4" />, tone: "#12b76a", title: "New enquiry", line: "Usman Tariq · just now" },
-  { icon: <CalendarCheck weight="fill" className="size-4" />, tone: "#7a5af8", title: "Site visit booked", line: "Hina Raza · Sat, 4:00 pm" },
-  { icon: <Buildings weight="fill" className="size-4" />, tone: "#0ba5ec", title: "3 new leads", line: "Tower B (Sales) · today" },
-  { icon: <Trophy weight="fill" className="size-4" />, tone: "#f79009", title: "Deal closed, well done!", line: "City Rentals · shop, F-10" },
+  { icon: <CalendarCheck weight="fill" className="size-4" />, tone: "#7a5af8", title: "Appointment booked", line: "Hina Raza · Sat, 4:00 pm" },
+  { icon: <Buildings weight="fill" className="size-4" />, tone: "#0ba5ec", title: "3 new leads", line: "Auto Showroom (Sales) · today" },
+  { icon: <Trophy weight="fill" className="size-4" />, tone: "#f79009", title: "Deal closed, well done!", line: "City Clinic · skin treatment" },
 ];
 const userToasts: DemoToast[] = [
   { icon: <UserCheck weight="fill" className="size-4" />, tone: "#12b76a", title: "Invite accepted", line: "Maha Khan joined" },
   { icon: <Lightning weight="fill" className="size-4" />, tone: "#e0703a", title: "Fastest reply today", line: "Ali Raza · 4 min" },
   { icon: <ShieldCheck weight="fill" className="size-4" />, tone: "#7a5af8", title: "Role updated", line: "Sana Iqbal · now a Viewer" },
-  { icon: <Buildings weight="fill" className="size-4" />, tone: "#0ba5ec", title: "Project assigned", line: "Zoya Ahmed · Tower B" },
+  { icon: <Buildings weight="fill" className="size-4" />, tone: "#0ba5ec", title: "Project assigned", line: "Zoya Ahmed · Auto Showroom" },
 ];
 
 /* --------------------------------- page --------------------------------- */
@@ -297,13 +300,13 @@ export default function OptionTwoPage() {
                     <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#22c55e] opacity-70" />
                     <span className="relative inline-flex size-2 rounded-full bg-[#22c55e] shadow-[0_0_8px_2px_rgba(34,197,94,0.6)]" />
                   </span>
-                  Stop chasing leads. Start closing them.
+                  The new generation of business software
                 </p>
                 <h1 className="text-[1.85rem] sm:text-[clamp(2rem,4.4vw,3.25rem)] lg:text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.045em] text-balance">
-                  AI-Powered <span className="whitespace-nowrap">Real Estate</span> Business Management{" "}
+                  Manage all your leads and team in one{" "}
                   {/* the green hand-drawn underline, as on the other headings */}
-                  <span className="relative inline-block">
-                    Software
+                  <span className="relative inline-block whitespace-nowrap">
+                    agentic AI
                     <svg aria-hidden="true" viewBox="0 0 240 20" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-3 left-0 h-[0.3em] w-full">
                       <defs>
                         <linearGradient id="hero-underline" x1="0" x2="1" y1="0" y2="0">
@@ -313,11 +316,12 @@ export default function OptionTwoPage() {
                       </defs>
                       <path d="M4 14 C 60 6, 150 4, 236 9" pathLength={1} fill="none" stroke="url(#hero-underline)" strokeWidth="6" strokeLinecap="round" className="underline-draw" />
                     </svg>
-                  </span>
+                  </span>{" "}
+                  system
                 </h1>
                 <p className="max-w-[34rem] text-[16px] leading-relaxed text-[#3d3d44] sm:text-[18px]">
-                  Endpoint Leads is an advanced AI-Powered Real Estate business management solution. Manage all
-                  your Clients, Leads and Agent&apos;s activity from one place and Scale your business fast.
+                  Endpoint Leads is a complete software for every kind of business. You manage your leads, team and projects in
+                  one place, while built-in AI assistants reply to customers, add new leads and help your team with daily work.
                 </p>
                 {/* two key numbers with clay icons; the numbers count up from zero as
                     they come into view. Two frosted cards: on phones each card is
@@ -362,13 +366,14 @@ export default function OptionTwoPage() {
               </div>
             </div>
           </section>
-
-          <Offices />
+          <OfficesDraft />
 
           {/* work from anywhere */}
           <section id="devices" className="scroll-mt-28 px-4 py-8 sm:px-10 sm:py-20">
             <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:gap-12">
               <SectionHead eyebrow="Seamless across devices" title={<>Works on both<br className="hidden sm:block" /> Mobile and <Mark id="devices-underline">Computer</Mark></>} />
+              {/* the two buttons from the new hero */}
+              <HeroCtas />
               <Devices />
             </div>
           </section>
@@ -377,9 +382,9 @@ export default function OptionTwoPage() {
             id="clients"
             eyebrow="Client management"
             title="Manage all your projects and see every status update in One click"
-            line={<><strong className="font-semibold text-[#111113]">Every lead in one place</strong>, with its project, contact, agent and status on one dashboard. Call or WhatsApp a client straight from their file, and see what is late before they notice.</>}
+            line={<><strong className="font-semibold text-[#111113]">Every lead in one place</strong>, with its project, contact, team member and status on one dashboard. Call or WhatsApp a client straight from their file, and see what is late before they notice.</>}
             panel="radial-gradient(80% 70% at 100% 0%,#ffd9c7 0%,rgba(255,217,199,0) 60%),linear-gradient(180deg,#e3dbfb 0%,#efeafd 55%,#fbe9e2 100%)"
-            floats={<PanelToasts items={projectToasts} className="bottom-4 right-4 sm:bottom-6 sm:right-6" />}
+            floats={<PanelToasts items={projectToasts} className="bottom-4 left-4 !items-start sm:bottom-6 sm:left-6" />}
             tags={[
               { icon: "/option-2/tag-leads.webp", label: "Leads" },
               { icon: "/option-2/tag-contacts.webp", label: "Contacts" },
@@ -394,12 +399,12 @@ export default function OptionTwoPage() {
 
           <Split
             id="agents"
-            eyebrow="Agent management"
-            title="Control all your agent’s activity in one place"
-            line={<><strong className="font-semibold text-[#111113]">Add your agents</strong>, give each a role and choose which projects they work on. Each person sees only what you give them, and you see everyone.</>}
+            eyebrow="Team management"
+            title="Control all your team’s activity in one place"
+            line={<><strong className="font-semibold text-[#111113]">Add your team</strong>, give each a role and choose which projects they work on. Each person sees only what you give them, and you see everyone.</>}
             panel="linear-gradient(180deg,#f7efe6 0%,#f3f0eb 55%,#e6eedf 100%)"
             flip
-            floats={<PanelToasts items={userToasts} className="bottom-4 right-4 sm:bottom-6 sm:right-6" />}
+            floats={<PanelToasts items={userToasts} className="bottom-4 left-4 !items-start sm:bottom-6 sm:left-6" />}
             tags={[
               { icon: "/option-2/tag-invites.webp", label: "Invitations" },
               { icon: "/option-2/tag-roles.webp", label: "Roles" },
@@ -412,46 +417,50 @@ export default function OptionTwoPage() {
             </Screen>
           </Split>
 
+          {/* one wide photo of a site visit, with the app at work on it */}
+          <StoryPhoto />
+
           {/* the problems: Option 2's layout and type (three smaller cards,
               then two big ones), with the home page problem section's words and
               live widgets */}
           <section id="features" className="scroll-mt-28 px-4 py-8 sm:px-10 sm:py-24">
             <div className="mx-auto flex max-w-6xl flex-col gap-6 sm:gap-12">
-              <SectionHead eyebrow="The problem" title={<>Your office is busy. Are your<br className="hidden sm:block" /> clients moving <Mark id="features-underline">forward?</Mark></>} />
+              <SectionHead
+                eyebrow="The problem"
+                wide
+                title={<>Your business is growing, but<br className="hidden sm:block" /> your team can only do <Mark id="features-underline">so much</Mark></>}
+                line="Leads come from walk-ins, social media and paid ads, and your team has to handle all of them by hand. Ordinary software only stores this information. Your team still has to do all the work."
+              />
               {/* both rows of cards in one group, so the gap between the rows matches the gap between cards */}
               <div className="flex flex-col gap-3 sm:gap-4">
               {/* one column on phones, two on tablets (the third spans both), three on laptops */}
               <ul className="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3 [&>li:last-child]:sm:col-span-2 [&>li:last-child]:lg:col-span-1">
                 {[
-                  { title: "Clients wait for answers", line: "Nobody is sure whose job it is to reply.", picture: <WaitingLeads /> },
-                  { title: "Follow-ups live in heads", line: "Next steps are scattered across chats and memory.", picture: <NotesFollowUps /> },
-                  { title: "Deals go quiet", line: "Interested buyers go cold before anyone notices.", picture: <QuietLead /> },
+                  { title: "Customers leave because nobody replied to them on time.", picture: <UnansweredInbox /> },
+                  { title: "You cannot easily see who in your team is handling which lead.", picture: <UnownedLeads /> },
+                  { title: "Your team spends hours on messages, data entry and updates.", picture: <ManualEntry /> },
                 ].map((c) => (
                   <li key={c.title} className="flex min-w-0 flex-col gap-3 overflow-hidden rounded-[20px] bg-[#f3f0eb] p-5 sm:gap-4 sm:rounded-[24px] sm:p-7">
-                    <h3 className="text-[17px] font-semibold tracking-[-0.015em] sm:text-[19px]">{c.title}</h3>
-                    <p className="-mt-1.5 text-[14px] leading-relaxed text-[#5b5b63] sm:-mt-2.5 sm:text-[15px]">{c.line}</p>
+                    <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.015em] sm:text-[19px]">{c.title}</h3>
                     <Reveal className="mt-auto pt-2 sm:pt-4">
-                      <div aria-hidden="true">{c.picture}</div>
+                      <div>{c.picture}</div>
                     </Reveal>
                   </li>
                 ))}
               </ul>
               <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:gap-4 lg:grid-cols-2">
                 {[
-                  { title: "No view of your agents", line: "You can’t see who is closing and who needs help.", picture: <AgentBreakdown /> },
+                  { title: "You cannot see who in your team is closing deals and who needs help.", line: "You can’t see who is closing and who needs help.", picture: <AgentScores /> },
                   {
-                    title: "No picture of your pipeline",
+                    title: <>You cannot tell how many leads are at each stage<br className="hidden lg:block" /> of your sales.</>,
                     line: "You can’t tell how many leads sit at each stage.",
-                    picture: <StageCounts />,
-                    // on phones the "754 lost" tag moves below the card instead of covering its rows
-                    fit: "max-sm:[&>div>*:nth-child(2)]:!left-auto max-sm:[&>div>*:nth-child(2)]:!right-0 max-sm:[&>div>*:nth-child(2)]:!top-[206px]",
+                    picture: <PipelineCounts />,
                   },
-                ].map((c: { title: string; line: string; picture: ReactNode; fit?: string }) => (
-                  <article key={c.title} className="flex min-w-0 flex-col gap-3 rounded-[20px] bg-[#f3f0eb] p-5 sm:gap-4 sm:rounded-[24px] sm:p-8">
-                    <h3 className="text-[20px] font-semibold leading-tight tracking-[-0.02em] sm:text-[24px]">{c.title}</h3>
-                    <p className="text-[14px] leading-relaxed text-[#5b5b63] sm:text-[15px]">{c.line}</p>
+                ].map((c: { title: ReactNode; line: string; picture: ReactNode; fit?: string }) => (
+                  <article key={c.line} className="flex min-w-0 flex-col gap-3 rounded-[20px] bg-[#f3f0eb] p-5 sm:gap-4 sm:rounded-[24px] sm:p-8">
+                    <h3 className="text-[17px] font-semibold leading-snug tracking-[-0.015em] sm:text-[19px]">{c.title}</h3>
                     <Reveal className="mt-auto w-full pt-2 sm:pt-4">
-                      <div aria-hidden="true" className={c.fit}>{c.picture}</div>
+                      <div className={c.fit}>{c.picture}</div>
                     </Reveal>
                   </article>
                 ))}
@@ -460,10 +469,20 @@ export default function OptionTwoPage() {
             </div>
           </section>
 
+          {/* drafts: the new product features, then three sections the page did not have */}
+          <CompareDraft />
           {/* features: every feature on a card, two per row */}
           <FeaturesList />
+          <AssistantsDraft />
+          <Industries />
+          <HowDraft />
           {/* the old "why Endpoint Leads" card deck, hidden for now */}
           {SHOW_WHY_COPY && <WhyStackCopy />}
+
+          {/* the businesses, as a row of photo cards that open one at a time */}
+          <PeopleGallery />
+          {/* the earlier bento grid of the same photos, kept as it was and hidden; set to true to show it again */}
+          {SHOW_OLD_BENTO && <PeopleBento />}
 
           {/* reviews, laid out like the reference: dark, three columns */}
           <Testimonials />
@@ -476,10 +495,10 @@ export default function OptionTwoPage() {
               <div className="flex flex-col items-start gap-3 text-left sm:items-center sm:gap-5 sm:text-center">
                 <span className="rounded-full bg-[#f3f4f6] px-3 py-1.5 text-[12.5px] font-medium text-[#111113] sm:text-[13px]">Plans</span>
                 <h2 className="text-[1.75rem] sm:text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-balance">
-                  Simple plans
-                  <br /> for busy{" "}
+                  Choose the right plan
+                  <br /> for your{" "}
                   <span className="relative inline-block">
-                    offices
+                    team
                     <svg aria-hidden="true" viewBox="0 0 240 20" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-3 left-0 h-[0.3em] w-full">
                       <defs>
                         <linearGradient id="plans-underline" x1="0" x2="1" y1="0" y2="0">
@@ -491,43 +510,14 @@ export default function OptionTwoPage() {
                     </svg>
                   </span>
                 </h2>
-                <p className="mt-1 max-w-[34rem] text-[15px] text-[#5b5b63] sm:text-[17px]">The price depends on the size of your team. Book a demo and we will tell you straight away.</p>
+                <p className="mt-1 max-w-[34rem] text-[15px] text-[#5b5b63] sm:text-[17px]">Advanced AI for businesses of every size.</p>
               </div>
-              <div className="mx-auto grid w-full max-w-xl items-stretch gap-3 sm:gap-4 lg:max-w-none lg:grid-cols-3">
-                {plans.map((plan) => (
-                  <div
-                    key={plan.name}
-                    className={`flex flex-col gap-5 rounded-[22px] p-5 sm:gap-6 sm:rounded-[26px] sm:p-7 ${
-                      plan.featured
-                        ? "border border-[#9cc3ec] bg-[linear-gradient(180deg,#b9d6f2_0%,#e7f0f9_55%,#f6f1ea_100%)] shadow-[0_30px_60px_-36px_rgba(30,60,110,0.45)]"
-                        : "border border-black/[0.06] bg-white"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <p className="text-[15px] font-medium text-[#5b5b63]">Endpoint {plan.name}</p>
-                      {plan.featured && <span className="rounded-full bg-[#12b76a] px-2.5 py-1 text-[11px] font-semibold text-white">Most popular</span>}
-                    </div>
-                    <div>
-                      <p className="text-[30px] font-semibold leading-none tracking-[-0.04em] sm:text-[36px]">{plan.price}</p>
-                      <p className="mt-2 text-[14px] text-[#5b5b63] sm:mt-3 sm:text-[15px]">{plan.line}</p>
-                    </div>
-                    <ul className="flex flex-col gap-2.5 sm:gap-3">
-                      {plan.items.map((item) => (
-                        <li key={item} className="flex items-center gap-2.5 text-[14px] sm:text-[15px]">
-                          <Check weight="bold" className="size-4 flex-none text-[#111113]" /> {item}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-auto">
-                      <DemoButton full light={!plan.featured}>
-                        {plan.cta}
-                      </DemoButton>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              {/* the plan cards, built from the CRM's plan list */}
+              <PricingPlans />
             </div>
           </section>
+          {/* draft: a compact gradient showcase card with the live app */}
+          <ShowcaseDraft />
 
           <Faq />
 
@@ -543,12 +533,26 @@ export default function OptionTwoPage() {
 
             {/* closing call to action */}
             <section className="relative px-4 py-8 text-center sm:px-10 sm:pb-20 sm:pt-32">
-              <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 sm:gap-5">
-                <h2 className="text-[2rem] sm:text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-[1.03] tracking-[-0.04em]">
-                  Ready to get{" "}
+              <div className="mx-auto flex max-w-5xl flex-col items-center gap-3 sm:gap-5">
+                {/* the CRM's AI mascot, blinking; its white background blends into the page */}
+                <span className="mb-1 grid size-28 place-items-center sm:size-32">
+                  <video
+                    aria-hidden="true"
+                    src="/option-2/panther-blink.mp4"
+                    poster="/option-2/panther-mascot.jpg"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="size-full object-contain mix-blend-multiply"
+                  />
+                </span>
+                {/* two lines from laptops up: the break sits after "help you" */}
+                <h2 className="text-[2rem] sm:text-[clamp(2rem,4.2vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-balance lg:text-wrap">
+                  See how agentic AI can help you<br className="hidden lg:block" /> manage and grow your{" "}
                   {/* the same green hand-drawn underline as the other section headings */}
                   <span className="relative inline-block">
-                    started
+                    business
                     <svg aria-hidden="true" viewBox="0 0 240 20" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-3 left-0 h-[0.3em] w-full">
                       <defs>
                         <linearGradient id="cta-underline" x1="0" x2="1" y1="0" y2="0">
@@ -560,8 +564,11 @@ export default function OptionTwoPage() {
                     </svg>
                   </span>
                 </h2>
-                <p className="text-[15px] text-[#3d3d44] sm:text-[17px]">A free 20-minute demo with your own team and clients in mind.</p>
-                <DemoButton>Book your free demo</DemoButton>
+                <p className="max-w-[38rem] text-[15px] text-[#3d3d44] sm:text-[17px]">
+                  Book a free demo and watch the AI reply to a customer, add the lead and help you assign it to the right person.
+                </p>
+                <DemoButton hoverArrow>Book my free demo</DemoButton>
+                <p className="text-[14px] text-[#5b5b63]">The demo is free and takes about 20 minutes.</p>
               </div>
             </section>
 

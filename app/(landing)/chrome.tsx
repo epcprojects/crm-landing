@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import OpenContact from "../components/open-contact";
 import { siteConfig } from "../site-config";
-import { ExplainerVideoButton } from "./explainer-video";
 import MobileMenu from "./mobile-menu";
 
 const sections = [
@@ -38,7 +37,7 @@ export function Option2Header({ onLanding = false }: { onLanding?: boolean }) {
           className="flex-none"
         >
           <Image
-            src="/option-2/endpoint-leads-teal.svg"
+            src="/option-2/endpoint-leads-purple.svg"
             alt="EndPoint Leads"
             width={1656}
             height={708}
@@ -56,9 +55,21 @@ export function Option2Header({ onLanding = false }: { onLanding?: boolean }) {
             </a>
           ))}
         </span>
-        {/* the explainer video button sits in the bar from md up; it opens the video in a popup */}
-        <span className="hidden md:block">
-          <ExplainerVideoButton />
+        {/* from md up: a quiet "Sign in" link for returning users and one bold
+            "Get started" button that leads to sign-up */}
+        <span className="hidden items-center gap-1.5 md:flex">
+          <a
+            href={siteConfig.signInHref}
+            className="inline-flex h-10 items-center rounded-full border border-black bg-transparent px-4 text-[14px] font-medium text-[#111113] transition-colors hover:bg-white"
+          >
+            Sign in
+          </a>
+          <a
+            href={siteConfig.signUpHref}
+            className="inline-flex h-10 items-center rounded-full bg-[#111113] px-4 text-[14px] font-medium text-white transition-colors hover:bg-[#2a2a2e]"
+          >
+            Get started
+          </a>
         </span>
         <MobileMenu links={nav} />
       </nav>
@@ -74,14 +85,14 @@ export function Option2Footer({ onLanding = false }: { onLanding?: boolean }) {
         <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-[1.6fr_1fr_1fr] sm:gap-10">
           <div className="col-span-2 flex flex-col gap-4 sm:col-span-1">
             <Image
-              src="/option-2/endpoint-leads-teal.svg"
+              src="/option-2/endpoint-leads-purple.svg"
               alt="EndPoint Leads"
               width={1656}
               height={708}
               className="-mb-6 h-20 w-auto self-center sm:-mb-7 sm:-ml-[23px] sm:h-24 sm:self-start"
             />
             <p className="mx-auto max-w-xs text-center text-[14px] leading-relaxed text-[#3d3d44] sm:mx-0 sm:text-left">
-              The CRM for real estate offices. Every client and every
+              The CRM for growing businesses. Every client and every
               conversation in one place.
             </p>
           </div>
@@ -138,12 +149,12 @@ export function Option2Footer({ onLanding = false }: { onLanding?: boolean }) {
               href="https://www.endpointclients.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group font-semibold text-[#111113] transition-colors hover:text-[#0891b3]"
+              className="group font-semibold text-[#111113] transition-colors hover:text-[#4939d2]"
             >
               <span className="underline decoration-black/25 underline-offset-4 transition-colors group-hover:decoration-current">Endpoint Clients</span>
             </a>
           </span>
-          <span>Made for real estate offices in Pakistan</span>
+          <span>Made for businesses in Pakistan</span>
         </div>
       </div>
     </footer>

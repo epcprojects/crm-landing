@@ -1,18 +1,17 @@
 "use client";
 
 // Option 2's menu on phones: a round menu button in the pill bar that opens a
-// panel under it with the page links and the demo button. Closes on a link
+// panel under it with the page links and the Sign in and Get started links. Closes on a link
 // tap, on Escape and on a tap outside. Hidden from md up, where the links and
 // button sit in the bar itself.
 
 import { useEffect, useRef, useState } from "react";
 import { List, X } from "@phosphor-icons/react/dist/ssr";
-import { useContact } from "../components/contact";
+import { siteConfig } from "../site-config";
 
 export default function MobileMenu({ links }: { links: { label: string; href: string }[] }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
-  const { openSheet } = useContact();
 
   useEffect(() => {
     if (!open) return;
@@ -62,17 +61,23 @@ export default function MobileMenu({ links }: { links: { label: string; href: st
             </li>
           ))}
         </ul>
-        <button
-          type="button"
-          tabIndex={open ? 0 : -1}
-          onClick={() => {
-            setOpen(false);
-            openSheet("", "");
-          }}
-          className="mt-2 flex h-12 w-full items-center justify-center rounded-2xl bg-[#111113] text-[15px] font-medium text-white transition-colors hover:bg-[#2a2a2e]"
-        >
-          Book your free demo
-        </button>
+        {/* the same two account links as the header bar */}
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <a
+            href={siteConfig.signInHref}
+            tabIndex={open ? 0 : -1}
+            className="flex h-12 items-center justify-center rounded-2xl border border-black/[0.08] text-[15px] font-medium text-[#111113] transition-colors hover:bg-black/[0.04]"
+          >
+            Sign in
+          </a>
+          <a
+            href={siteConfig.signUpHref}
+            tabIndex={open ? 0 : -1}
+            className="flex h-12 items-center justify-center rounded-2xl bg-[#111113] text-[15px] font-medium text-white transition-colors hover:bg-[#2a2a2e]"
+          >
+            Get started
+          </a>
+        </div>
       </div>
     </div>
   );
