@@ -88,7 +88,8 @@ function parseDocument(markdown: string) {
       flushParagraph();
       flushList();
       const level = trimmed.startsWith("### ") ? 3 : 2;
-      blocks.push({ type: "heading", level, text: trimmed.slice(level + 1).trim() });
+      // permission names are written as `code`; headings show them as plain text
+      blocks.push({ type: "heading", level, text: trimmed.slice(level + 1).trim().replace(/`/g, "") });
       continue;
     }
 
@@ -120,11 +121,19 @@ function slugify(value: string) {
 }
 
 function renderInline(text: string, link: string): ReactNode[] {
-  const tokens = text.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s]+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,})/g);
+  // bold, [text](link), `code`, bare links and email addresses
+  const tokens = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)\s]+\)|`[^`]+`|https?:\/\/[^\s]+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,})/g);
 
   return tokens.filter(Boolean).map((token, index) => {
     if (token.startsWith("**") && token.endsWith("**")) {
       return <strong key={index} className="font-bold text-ink">{token.slice(2, -2)}</strong>;
+    }
+    const named = token.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
+    if (named) {
+      return <a key={index} href={named[2]} target="_blank" rel="noopener noreferrer" className={`font-semibold underline underline-offset-4 ${link}`}>{named[1]}</a>;
+    }
+    if (/^`[^`]+`$/.test(token)) {
+      return <code key={index} className="rounded-md bg-black/[0.05] px-1.5 py-0.5 font-mono text-[0.88em] text-ink">{token.slice(1, -1)}</code>;
     }
     if (/^https?:\/\//.test(token)) {
       const punctuation = token.match(/[.,;:]$/)?.[0] ?? "";
